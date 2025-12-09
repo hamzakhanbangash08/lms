@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdministratorController;
+use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\AttendanceDetailController;
@@ -15,7 +16,9 @@ use App\Http\Controllers\OnlineClassController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\ResultController;
 use App\Http\Controllers\ResultDetailController;
+use App\Http\Controllers\RolesPresmissionController;
 use App\Http\Controllers\SemesterController;
+use App\Http\Controllers\SettingController;
 use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
@@ -46,3 +49,6 @@ Route::get('/mark-student-attendance', [AttendanceController::class, 'index'])->
 Route::get('/result-management', [ResultController::class, 'index'])->name('result-management.index');
 Route::get('/result-reports', [ResultDetailController::class, 'index'])->name('result-reports.index');
 Route::get('/attendance-reports', [AttendanceDetailController::class, 'index'])->name('attendance-reports.index');
+Route::get('/general-setting', [SettingController::class, 'index'])->name('general-setting.index');
+Route::get('/roles-permissions', [RolesPresmissionController::class, 'index'])->name('roles-permissions.index');
+Route::get('/notifications-and-Announcements', [AnnouncementController::class, 'index'])->name('notifications-and-Announcements.index');

@@ -401,8 +401,8 @@
                     <span class="nav-text">settings</span>
                 </a>
                 <ul aria-expanded="false">
-                    <li><a href="general-setting.php">General-settings</a></li>
-                    <li><a href="roles-permissions.php">Roles & Permissions</a></li>
+                    <li><a href="{{ route('general-setting.index') }}">General-settings</a></li>
+                    <li><a href="{{ route('roles-permissions.index') }}">Roles & Permissions</a></li>
                     <!-- <li><a href="assignments.php">Assignments</a></li> -->
                 </ul>
             </li>
@@ -410,7 +410,7 @@
 
             <!-- Announcement managment -->
             <li class="sadebar-nested-li a-background">
-                <a class="a-active" href="notifications-and-Announcements.php" aria-expanded="false">
+                <a class="a-active" href="{{ route('notifications-and-Announcements.index') }}" aria-expanded="false">
                     <div class="menu-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path

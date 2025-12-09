@@ -8,7 +8,7 @@ class AnnouncementController extends Controller
 {
      public function index()
     {
-        return view();
+        return view('frontend.admin.notifications-and-Announcements');
     }
     //
 }
