@@ -1,5 +1,27 @@
 @extends('frontend.layouts.main_master')
 @section('content')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+@if(session('success'))
+<script>
+   Swal.fire({
+      title: 'Success!',
+      text: '{{ session('success') }}',
+      icon: 'success',
+      timer: 3000,
+      showConfirmButton: false
+   });
+</script>
+@endif
+@if(session('error'))
+<script>
+   Swal.fire({
+      title: 'Error!',
+      text: '{{ session('error') }}',
+      icon: 'error',
+      confirmButtonText: 'OK'
+   });
+</script>
+@endif
 <div class="content-body">
    <!-- row -->
    <div class="container-fluid">
@@ -56,39 +78,49 @@
             <div class="card mb-3" id="filterCard" style="display:none;">
                <div class="card-body">
                   <div class="row g-3">
-                     <!-- Department Filter -->
+                     <!-- Reset Button -->
+                     <div class="col-md-12 mb-2">
+                        <button class="btn btn-outline-secondary btn-sm" id="resetFilters">
+                           <i class="fas fa-refresh me-1"></i> Reset All Filters
+                        </button>
+                     </div>
+                     <!-- Search Input -->
                      <div class="col-md-4">
+                        <label class="form-label small mb-1"><i class="fas fa-search me-1"></i> Search</label>
+                        <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Search by name, email, phone...">
+                     </div>
+                     <!-- Department Filter -->
+                     <div class="col-md-3">
                         <label class="form-label small mb-1"><i class="fas fa-building me-1"></i> Department</label>
-                        <select class="form-select form-select-sm select2">
+                        <select id="departmentFilter" class="form-select form-select-sm">
                            <option value="">All Departments</option>
-                           <option>Computer Science</option>
-                           <option>Software Engineering</option>
-                           <option>Mathematics</option>
-                           <option>English</option>
-                           <option>Urdu</option>
+                           @foreach($departments as $dept)
+                           <option value="{{ $dept->id }}">{{ $dept->department_name }}</option>
+                           @endforeach
                         </select>
                      </div>
                      <!-- Designation Filter -->
-                     <div class="col-md-4">
+                     <div class="col-md-2">
                         <label class="form-label small mb-1"><i class="fas fa-user-tie me-1"></i> Designation</label>
-                        <select class="form-select form-select-sm select2">
+                        <select id="designationFilter" class="form-select form-select-sm">
                            <option value="">All Designations</option>
-                           <option>Professor</option>
-                           <option>Associate Professor</option>
-                           <option>Assistant Professor</option>
-                           <option>Lecturer</option>
+                           <option value="1">Professor</option>
+                           <option value="2">Associate Professor</option>
+                           <option value="3">Assistant Professor</option>
+                           <option value="4">Lecturer</option>
                         </select>
                      </div>
                      <!-- Status Filter -->
-                     <div class="col-md-4">
+                     <div class="col-md-2">
                         <label class="form-label small mb-1"><i class="fas fa-toggle-on me-1"></i> Status</label>
-                        <select class="form-select form-select-sm select2">
+                        <select id="statusFilter" class="form-select form-select-sm">
                            <option value="">All Status</option>
-                           <option>Active</option>
-                           <option>Inactive</option>
-                           <option>On Leave</option>
+                           <option value="Active">Active</option>
+                           <option value="Inactive">Inactive</option>
+                           <option value="On Leave">On Leave</option>
                         </select>
                      </div>
+
                   </div>
                </div>
             </div>
@@ -98,52 +130,53 @@
                <!-- Card View -->
                <div class="tab-pane fade" id="pills-list" role="tabpanel">
                   <div class="row">
-                     <div class="col-xl-4 col-lg-6 col-sm-6">
+                      @foreach($faculties as $faculty) 
+                        <div class="col-xl-4 col-lg-6 col-sm-6">
                         <div class="card">
                            <div class="card-body">
                               <div class="card-use-box">
                                  <div class="crd-bx-img">
-                                    <img src="../assets/images/profile/friends/f4.jpg" class="rounded-circle" alt="">
+                                    <!-- <img src="{{ $faculty->user->profile_picture ? asset($faculty->user->profile_picture) : '../assets/images/profile/friends/f4.jpg' }}" class="rounded-circle" alt=""> -->
                                     <div class="active"></div>
                                  </div>
                                  <div class="card__text">
-                                    <h4 class="mb-0">Dr. Muhammad Ahmed Khan</h4>
-                                    <small class="text-muted">Faculty ID: BBSU-CS-001</small><br>
-                                    <small class="text-primary">ahmed.khan@bbsutsd.edu.pk</small>
+                                    <h4 class="mb-0">{{ $faculty->user->name }}</h4>
+                                    <small class="text-muted">Faculty ID: BBSU-ME-{{ strtoupper(substr($faculty->department->department_name ?? 'GEN', 0, 2)) }}-{{ str_pad($faculty->id, 3, '0', STR_PAD_LEFT) }}</small><br>
+                                    <small class="text-primary">{{ $faculty->user->email }}</small>
                                  </div>
                                  <ul class="card__info">
                                     <li>
-                                       <span class="card__info__stats">12</span>
+                                       <span class="card__info__stats">10</span>
                                        <span>Courses</span>
                                     </li>
                                     <li>
-                                       <span class="card__info__stats">180</span>
+                                       <span class="card__info__stats">150</span>
                                        <span>Students</span>
                                     </li>
                                     <li>
-                                       <span class="card__info__stats">25</span>
+                                       <span class="card__info__stats">22</span>
                                        <span>Publications</span>
                                     </li>
                                  </ul>
                                  <ul class="post-pos">
                                     <li>
                                        <span class="card__info__stats">Department: </span>
-                                       <span>Computer Science</span>
+                                       <span>{{$faculty->department->department_name}}</span>
                                     </li>
                                     <li>
                                        <span class="card__info__stats">Designation: </span>
-                                       <span>Professor</span>
+                                       <span>Assistant Professor</span>
                                     </li>
                                     <li>
                                        <span class="card__info__stats">Joining Date: </span>
-                                       <span>15 Aug 2018</span>
+                                       <span>{{ $faculty->joining_date ? \Carbon\Carbon::parse($faculty->joining_date)->format('d M Y') : 'N/A' }}</span>
                                     </li>
                                  </ul>
                                  <div>
-                                    <button class="btn btn-primary btn-sm me-2" onclick="editTeacher(1)">
+                                    <button class="btn btn-primary btn-sm me-2" onclick="editTeacher({{ $faculty->id }})">
                                     <i class="fas fa-edit me-1"></i>Edit
                                     </button>
-                                    <button class="btn btn-danger btn-sm" onclick="deleteTeacher(1, 'Dr. Muhammad Ahmed Khan')">
+                                    <button class="btn btn-danger btn-sm" onclick="deleteTeacher({{ $faculty->id }}, '{{ $faculty->user->name }}')">
                                     <i class="fas fa-trash me-1"></i>Delete
                                     </button>
                                  </div>
@@ -151,7 +184,8 @@
                            </div>
                         </div>
                      </div>
-                     <div class="col-xl-4 col-lg-6 col-sm-6">
+                     @endforeach 
+                   <!-- <div class="col-xl-4 col-lg-6 col-sm-6">
                         <div class="card">
                            <div class="card-body">
                               <div class="card-use-box">
@@ -203,219 +237,7 @@
                               </div>
                            </div>
                         </div>
-                     </div>
-                     <div class="col-xl-4 col-lg-6 col-sm-6">
-                        <div class="card">
-                           <div class="card-body">
-                              <div class="card-use-box">
-                                 <div class="crd-bx-img">
-                                    <img src="../assets/images/profile/friends/f2.jpg" class="rounded-circle" alt="">
-                                    <div class="active"></div>
-                                 </div>
-                                 <div class="card__text">
-                                    <h4 class="mb-0">Dr. Hassan Ali Memon</h4>
-                                    <small class="text-muted">Faculty ID: BBSU-ME-003</small><br>
-                                    <small class="text-primary">hassan.memon@bbsutsd.edu.pk</small>
-                                 </div>
-                                 <ul class="card__info">
-                                    <li>
-                                       <span class="card__info__stats">10</span>
-                                       <span>Courses</span>
-                                    </li>
-                                    <li>
-                                       <span class="card__info__stats">150</span>
-                                       <span>Students</span>
-                                    </li>
-                                    <li>
-                                       <span class="card__info__stats">22</span>
-                                       <span>Publications</span>
-                                    </li>
-                                 </ul>
-                                 <ul class="post-pos">
-                                    <li>
-                                       <span class="card__info__stats">Department: </span>
-                                       <span>Mechanical Engineering</span>
-                                    </li>
-                                    <li>
-                                       <span class="card__info__stats">Designation: </span>
-                                       <span>Assistant Professor</span>
-                                    </li>
-                                    <li>
-                                       <span class="card__info__stats">Joining Date: </span>
-                                       <span>10 Sep 2021</span>
-                                    </li>
-                                 </ul>
-                                 <div>
-                                    <button class="btn btn-primary btn-sm me-2" onclick="editTeacher(3)">
-                                    <i class="fas fa-edit me-1"></i>Edit
-                                    </button>
-                                    <button class="btn btn-danger btn-sm" onclick="deleteTeacher(3, 'Dr. Hassan Ali Memon')">
-                                    <i class="fas fa-trash me-1"></i>Delete
-                                    </button>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     <div class="col-xl-4 col-lg-6 col-sm-6">
-                        <div class="card">
-                           <div class="card-body">
-                              <div class="card-use-box">
-                                 <div class="crd-bx-img">
-                                    <img src="../assets/images/profile/friends/f3.jpg" class="rounded-circle" alt="">
-                                    <div class="active"></div>
-                                 </div>
-                                 <div class="card__text">
-                                    <h4 class="mb-0">Dr. Ayesha Khatoon</h4>
-                                    <small class="text-muted">Faculty ID: BBSU-BT-004</small><br>
-                                    <small class="text-primary">ayesha.khatoon@bbsutsd.edu.pk</small>
-                                 </div>
-                                 <ul class="card__info">
-                                    <li>
-                                       <span class="card__info__stats">6</span>
-                                       <span>Courses</span>
-                                    </li>
-                                    <li>
-                                       <span class="card__info__stats">90</span>
-                                       <span>Students</span>
-                                    </li>
-                                    <li>
-                                       <span class="card__info__stats">15</span>
-                                       <span>Publications</span>
-                                    </li>
-                                 </ul>
-                                 <ul class="post-pos">
-                                    <li>
-                                       <span class="card__info__stats">Department: </span>
-                                       <span>Biotechnology</span>
-                                    </li>
-                                    <li>
-                                       <span class="card__info__stats">Designation: </span>
-                                       <span>Lecturer</span>
-                                    </li>
-                                    <li>
-                                       <span class="card__info__stats">Joining Date: </span>
-                                       <span>05 Mar 2022</span>
-                                    </li>
-                                 </ul>
-                                 <div>
-                                    <button class="btn btn-primary btn-sm me-2" onclick="editTeacher(4)">
-                                    <i class="fas fa-edit me-1"></i>Edit
-                                    </button>
-                                    <button class="btn btn-danger btn-sm" onclick="deleteTeacher(4, 'Dr. Ayesha Khatoon')">
-                                    <i class="fas fa-trash me-1"></i>Delete
-                                    </button>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     <div class="col-xl-4 col-lg-6 col-sm-6">
-                        <div class="card">
-                           <div class="card-body">
-                              <div class="card-use-box">
-                                 <div class="crd-bx-img">
-                                    <img src="../assets/images/profile/friends/f4.jpg" class="rounded-circle" alt="">
-                                    <div class="active deactive"></div>
-                                 </div>
-                                 <div class="card__text">
-                                    <h4 class="mb-0">Engr. Syed Zafar Hussain</h4>
-                                    <small class="text-muted">Faculty ID: BBSU-CE-005</small><br>
-                                    <small class="text-primary">zafar.hussain@bbsutsd.edu.pk</small>
-                                 </div>
-                                 <ul class="card__info">
-                                    <li>
-                                       <span class="card__info__stats">9</span>
-                                       <span>Courses</span>
-                                    </li>
-                                    <li>
-                                       <span class="card__info__stats">135</span>
-                                       <span>Students</span>
-                                    </li>
-                                    <li>
-                                       <span class="card__info__stats">12</span>
-                                       <span>Publications</span>
-                                    </li>
-                                 </ul>
-                                 <ul class="post-pos">
-                                    <li>
-                                       <span class="card__info__stats">Department: </span>
-                                       <span>Civil Engineering</span>
-                                    </li>
-                                    <li>
-                                       <span class="card__info__stats">Designation: </span>
-                                       <span>Senior Lecturer</span>
-                                    </li>
-                                    <li>
-                                       <span class="card__info__stats">Joining Date: </span>
-                                       <span>18 Nov 2019</span>
-                                    </li>
-                                 </ul>
-                                 <div>
-                                    <button class="btn btn-primary btn-sm me-2" onclick="editTeacher(5)">
-                                    <i class="fas fa-edit me-1"></i>Edit
-                                    </button>
-                                    <button class="btn btn-danger btn-sm" onclick="deleteTeacher(5, 'Engr. Syed Zafar Hussain')">
-                                    <i class="fas fa-trash me-1"></i>Delete
-                                    </button>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     <div class="col-xl-4 col-lg-6 col-sm-6">
-                        <div class="card">
-                           <div class="card-body">
-                              <div class="card-use-box">
-                                 <div class="crd-bx-img">
-                                    <img src="../assets/images/profile/friends/f1.jpg" class="rounded-circle" alt="">
-                                    <div class="active"></div>
-                                 </div>
-                                 <div class="card__text">
-                                    <h4 class="mb-0">Dr. Rubina Shaikh</h4>
-                                    <small class="text-muted">Faculty ID: BBSU-EN-006</small><br>
-                                    <small class="text-primary">rubina.shaikh@bbsutsd.edu.pk</small>
-                                 </div>
-                                 <ul class="card__info">
-                                    <li>
-                                       <span class="card__info__stats">7</span>
-                                       <span>Courses</span>
-                                    </li>
-                                    <li>
-                                       <span class="card__info__stats">110</span>
-                                       <span>Students</span>
-                                    </li>
-                                    <li>
-                                       <span class="card__info__stats">20</span>
-                                       <span>Publications</span>
-                                    </li>
-                                 </ul>
-                                 <ul class="post-pos">
-                                    <li>
-                                       <span class="card__info__stats">Department: </span>
-                                       <span>English</span>
-                                    </li>
-                                    <li>
-                                       <span class="card__info__stats">Designation: </span>
-                                       <span>Associate Professor</span>
-                                    </li>
-                                    <li>
-                                       <span class="card__info__stats">Joining Date: </span>
-                                       <span>12 Feb 2017</span>
-                                    </li>
-                                 </ul>
-                                 <div>
-                                    <button class="btn btn-primary btn-sm me-2" onclick="editTeacher(6)">
-                                    <i class="fas fa-edit me-1"></i>Edit
-                                    </button>
-                                    <button class="btn btn-danger btn-sm" onclick="deleteTeacher(6, 'Dr. Rubina Shaikh')">
-                                    <i class="fas fa-trash me-1"></i>Delete
-                                    </button>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
+                     </div> --> 
                   </div>
                </div>
                <!-- Table View -->
@@ -441,31 +263,32 @@
                                  </tr>
                               </thead>
                               <tbody>
+                                 @foreach($faculties as $faculty)
                                  <tr>
                                     <td>
                                        <div class="form-check custom-checkbox">
-                                          <input type="checkbox" class="form-check-input" id="customCheckBox2" required="">
-                                          <label class="form-check-label" for="customCheckBox2"></label>
+                                          <input type="checkbox" class="form-check-input" id="customCheckBox{{ $faculty->id }}" required="">
+                                          <label class="form-check-label" for="customCheckBox{{ $faculty->id }}"></label>
                                        </div>
                                     </td>
                                     <td>
                                        <div class="d-flex align-items-center">
-                                          <img src="../assets/images/contacts/pic2.jpg" class="avatar rounded-circle" alt="">
+                                          <img src="{{ $faculty->user->profile_picture ? asset($faculty->user->profile_picture) : '../assets/images/contacts/pic2.jpg' }}" class="avatar rounded-circle" alt="">
                                           <div class="ms-2">
                                              <a href="profile-detail.php" class="text-decoration-none">
-                                                <p class="mb-0">Dr. Muhammad Ahmed Khan</p>
+                                                <p class="mb-0">{{ $faculty->user->name }}</p>
                                              </a>
-                                             <small class="text-muted">Faculty ID: BBSU-CS-001</small><br>
-                                             <small class="text-primary">ahmed.khan@bbsutsd.edu.pk</small>
+                                             <small class="text-muted">Faculty ID: BBSU-{{ strtoupper(substr($faculty->department->department_name ?? 'GEN', 0, 2)) }}-{{ str_pad($faculty->id, 3, '0', STR_PAD_LEFT) }}</small><br>
+                                             <small class="text-primary">{{ $faculty->user->email }}</small>
                                           </div>
                                        </div>
                                     </td>
-                                    <td>Computer Science</td>
-                                    <td>Professor</td>
-                                    <td>+92-300-1234567</td>
+                                    <td>{{ $faculty->department->department_name ?? 'N/A' }}</td>
+                                    <td>{{ $faculty->designation_id ?? '' }}</td>
+                                    <td>{{ $faculty->user->phone_number }}</td>
                                     <td>
-                                       <span class="badge badge-primary light border-0">
-                                       Active <i class="fa fa-check-circle me-1"></i>
+                                       <span class="badge badge-{{ $faculty->user->status == 'Active' ? 'primary' : 'secondary' }} light border-0">
+                                       {{ $faculty->user->status }} <i class="fa fa-{{ $faculty->user->status == 'Active' ? 'check-circle' : 'times-circle' }} me-1"></i>
                                        </span>
                                     </td>
                                     <td>
@@ -478,119 +301,21 @@
                                              </svg>
                                           </div>
                                           <div class="dropdown-menu dropdown-menu-right">
-                                             <a class="dropdown-item" href="profile-detail.php">
+                                             <a class="dropdown-item" href="{{ route('faculty.show') }}">
                                              View
                                              </a>
-                                             <a class="dropdown-item" href="javascript:void(0);" onclick="editTeacher(1)">
+                                             <a class="dropdown-item" href="javascript:void(0);" onclick="editTeacher({{ $faculty->id }})">
                                              Edit
                                              </a>
-                                             <a class="dropdown-item" href="javascript:void(0);" onclick="deleteTeacher(1, 'Dr. Muhammad Ahmed Khan')">
+                                             <a class="dropdown-item" href="javascript:void(0);" onclick="deleteTeacher({{ $faculty->id }}, '{{ $faculty->user->name }}')">
                                              Delete
                                              </a>
                                           </div>
                                        </div>
                                     </td>
                                  </tr>
-                                 <tr>
-                                    <td>
-                                       <div class="form-check custom-checkbox">
-                                          <input type="checkbox" class="form-check-input" id="customCheckBox3" required="">
-                                          <label class="form-check-label" for="customCheckBox3"></label>
-                                       </div>
-                                    </td>
-                                    <td>
-                                       <div class="d-flex align-items-center">
-                                          <img src="../assets/images/profile/friends/f2.jpg" class="avatar rounded-circle" alt="">
-                                          <div class="ms-2">
-                                             <a href="profile-detail.php" class="text-decoration-none">
-                                                <p class="mb-0">Prof. Fatima Ali Shah</p>
-                                             </a>
-                                             <small class="text-muted">Faculty ID: BBSU-EE-002</small><br>
-                                             <small class="text-primary">fatima.shah@bbsutsd.edu.pk</small>
-                                          </div>
-                                       </div>
-                                    </td>
-                                    <td>Electrical Engineering</td>
-                                    <td>Associate Professor</td>
-                                    <td>+92-301-2345678</td>
-                                    <td>
-                                       <span class="badge badge-primary light border-0">
-                                       Active <i class="fa fa-check-circle me-1"></i>
-                                       </span>
-                                    </td>
-                                    <td>
-                                       <div class="dropdown">
-                                          <div class="btn-link" data-bs-toggle="dropdown">
-                                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                <path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                <path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                             </svg>
-                                          </div>
-                                          <div class="dropdown-menu dropdown-menu-right">
-                                             <a class="dropdown-item" href="profile-detail.php">
-                                             View
-                                             </a>
-                                             <a class="dropdown-item" href="javascript:void(0);" onclick="editTeacher(2)">
-                                             Edit
-                                             </a>
-                                             <a class="dropdown-item" href="javascript:void(0);" onclick="deleteTeacher(2, 'Prof. Fatima Ali Shah')">
-                                             Delete
-                                             </a>
-                                          </div>
-                                       </div>
-                                    </td>
-                                 </tr>
-                                 <tr>
-                                    <td>
-                                       <div class="form-check custom-checkbox">
-                                          <input type="checkbox" class="form-check-input" id="customCheckBox4" required="">
-                                          <label class="form-check-label" for="customCheckBox4"></label>
-                                       </div>
-                                    </td>
-                                    <td>
-                                       <div class="d-flex align-items-center">
-                                          <img src="../assets/images/contacts/pic3.jpg" class="avatar rounded-circle" alt="">
-                                          <div class="ms-2">
-                                             <a href="profile-detail.php" class="text-decoration-none">
-                                                <p class="mb-0">Dr. Hassan Ali Memon</p>
-                                             </a>
-                                             <small class="text-muted">Faculty ID: BBSU-ME-003</small><br>
-                                             <small class="text-primary">hassan.memon@bbsutsd.edu.pk</small>
-                                          </div>
-                                       </div>
-                                    </td>
-                                    <td>Mechanical Engineering</td>
-                                    <td>Assistant Professor</td>
-                                    <td>+92-302-3456789</td>
-                                    <td>
-                                       <span class="badge badge-warning light border-0">
-                                       On Leave <i class="fas fa-clock me-1"></i>
-                                       </span>
-                                    </td>
-                                    <td>
-                                       <div class="dropdown">
-                                          <div class="btn-link" data-bs-toggle="dropdown">
-                                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                <path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                <path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                             </svg>
-                                          </div>
-                                          <div class="dropdown-menu dropdown-menu-right">
-                                             <a class="dropdown-item" href="profile-detail.php">
-                                             <i class="fas fa-eye me-2"></i>View
-                                             </a>
-                                             <a class="dropdown-item" href="javascript:void(0);" onclick="editTeacher(3)">
-                                             Edit
-                                             </a>
-                                             <a class="dropdown-item" href="javascript:void(0);" onclick="deleteTeacher(3, 'Dr. Hassan Ali Memon')">
-                                             Delete
-                                             </a>
-                                          </div>
-                                       </div>
-                                    </td>
-                                 </tr>
+                                 @endforeach
+
                               </tbody>
                            </table>
                         </div>
@@ -624,56 +349,84 @@
 
          </div>
       </div>
-      <form id="addTeacherForm">
+      <form action="{{ route('faculty.store') }}" method="POST" enctype="multipart/form-data" id="addTeacherForm">
+   @csrf
          <!-- Step 1: Personal Information -->
          <div class="step-content active" id="step-1">
             <h6 class="mb-3">Personal Information</h6>
             <div class="row">
                <div class="col-12 mb-3">
                   <label class="form-label">Profile Picture</label>
-                  <input type="file" class="form-control" accept="image/*">
+                  <input type="file" name="image" class="form-control @error('image') is-invalid @enderror" accept="image/*">
+                  @error('image')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Full Name *</label>
-                  <input type="text" class="form-control" id="fullName" required>
+                  <input type="text" name="name" class="form-control @error('name') is-invalid @enderror" id="fullName" value="{{ old('name') }}" required>
+                  @error('name')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Father's Name *</label>
-                  <input type="text" class="form-control" id="fatherName" required>
+                  <input type="text"  name="father_name" class="form-control @error('father_name') is-invalid @enderror" id="fatherName" value="{{ old('father_name') }}" required>
+                  @error('father_name')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">CNIC *</label>
-                  <input type="text" class="form-control" id="cnic" placeholder="42101-1234567-1" required>
+                  <input type="text" name="cnic" class="form-control @error('cnic') is-invalid @enderror" id="cnic" placeholder="42101-1234567-1" value="{{ old('cnic') }}" required>
+                  @error('cnic')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">Date of Birth *</label>
-                  <input type="date" class="form-control" id="dob" required>
+                  <input type="date" name="date_of_birth" class="form-control @error('date_of_birth') is-invalid @enderror" id="dob" value="{{ old('date_of_birth') }}" required>
+                  @error('date_of_birth')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">Gender *</label>
-                  <select class="form-control" id="gender" required>
+                  <select class="form-control @error('gender') is-invalid @enderror" name="gender" id="gender" required>
                      <option value="">Select Gender</option>
-                     <option value="Male">Male</option>
-                     <option value="Female">Female</option>
+                     <option value="Male" {{ old('gender') == 'Male' ? 'selected' : '' }}>Male</option>
+                     <option value="Female" {{ old('gender') == 'Female' ? 'selected' : '' }}>Female</option>
                   </select>
+                  @error('gender')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">Marital Status</label>
-                  <select class="form-control" id="maritalStatus">
+                  <select class="form-control @error('marital_status') is-invalid @enderror" name="marital_status" id="maritalStatus">
                      <option value="">Select Status</option>
-                     <option value="Single">Single</option>
-                     <option value="Married">Married</option>
-                     <option value="Divorced">Divorced</option>
-                     <option value="Widowed">Widowed</option>
+                     <option value="Single" {{ old('marital_status') == 'Single' ? 'selected' : '' }}>Single</option>
+                     <option value="Married" {{ old('marital_status') == 'Married' ? 'selected' : '' }}>Married</option>
+                     <option value="Divorced" {{ old('marital_status') == 'Divorced' ? 'selected' : '' }}>Divorced</option>
+                     <option value="Widowed" {{ old('marital_status') == 'Widowed' ? 'selected' : '' }}>Widowed</option>
                   </select>
+                  @error('marital_status')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Contact Number *</label>
-                  <input type="tel" class="form-control" id="contact" placeholder="+92-300-1234567" required>
+                  <input type="tel" name="phone_number" class="form-control @error('phone_number') is-invalid @enderror" id="contact" placeholder="+92-300-1234567" value="{{ old('phone_number') }}" required>
+                  @error('phone_number')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Email Address *</label>
-                  <input type="email" class="form-control" id="email" placeholder="name@bbsutsd.edu.pk" required>
+                  <input type="email"  name="email" class="form-control @error('email') is-invalid @enderror" id="email" placeholder="name@bbsutsd.edu.pk" value="{{ old('email') }}" required>
+                  @error('email')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
                </div>
             </div>
          </div>
@@ -683,39 +436,47 @@
             <div class="row">
 
                <div class="col-12 mb-3">
-                  <label class="form-label">Department *</label>
-                  <select class="form-control" id="department" required>
-                     <option value="">Select Department</option>
-                     <option value="Computer Science">Computer Science</option>
-                     <option value="Electrical Engineering">Electrical Engineering</option>
-                     <option value="Mechanical Engineering">Mechanical Engineering</option>
-                     <option value="Civil Engineering">Civil Engineering</option>
-                     <option value="Biotechnology">Biotechnology</option>
-                     <option value="English">English</option>
-                     <option value="Mathematics">Mathematics</option>
-                     <option value="Physics">Physics</option>
-                     <option value="Chemistry">Chemistry</option>
-                  </select>
-               </div>
+   <label class="form-label">Department *</label>
+   <select class="form-control @error('department_id') is-invalid @enderror" name="department_id" id="department" required>
+      <option value="">Select Department</option>
+
+      @foreach ($departments as $dept)
+         <option value="{{ $dept->id }}" {{ old('department_id') == $dept->id ? 'selected' : '' }}>{{ $dept->department_name }}</option>
+      @endforeach
+
+   </select>
+   @error('department_id')
+       <div class="invalid-feedback">{{ $message }}</div>
+   @enderror
+</div>
                <div class="col-12 mb-3">
                   <label class="form-label">Designation *</label>
-                  <select class="form-control" id="Designation" required>
+                  <select class="form-control @error('designation_id') is-invalid @enderror" name="designation_id" id="Designation" required>
                      <option value="">Select Designation</option>
-                     <option value="Professor">Professor</option>
-                     <option value="Associate Professor">Associate Professor</option>
-                     <option value="Assistant Professor">Assistant Professor</option>
-                     <option value="Senior Lecturer">Senior Lecturer</option>
-                     <option value="Lecturer">Lecturer</option>
-                     <option value="Visiting Faculty">Visiting Faculty</option>
+                     <option value="Professor" {{ old('designation_id') == 'Professor' ? 'selected' : '' }}>Professor</option>
+                     <option value="Associate Professor" {{ old('designation_id') == 'Associate Professor' ? 'selected' : '' }}>Associate Professor</option>
+                     <option value="Assistant Professor" {{ old('designation_id') == 'Assistant Professor' ? 'selected' : '' }}>Assistant Professor</option>
+                     <option value="Senior Lecturer" {{ old('designation_id') == 'Senior Lecturer' ? 'selected' : '' }}>Senior Lecturer</option>
+                     <option value="Lecturer" {{ old('designation_id') == 'Lecturer' ? 'selected' : '' }}>Lecturer</option>
+                     <option value="Visiting Faculty" {{ old('designation_id') == 'Visiting Faculty' ? 'selected' : '' }}>Visiting Faculty</option>
                   </select>
+                  @error('designation_id')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Experience (Years) *</label>
-                  <input type="number" class="form-control" id="experience" min="0" required>
+                  <input type="number" name="experience" class="form-control @error('experience') is-invalid @enderror" id="experience" min="0" value="{{ old('experience') }}" required>
+                  @error('experience')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Joining Date *</label>
-                  <input type="date" class="form-control" id="joiningDate" required>
+                  <input type="date" name="joining_date" class="form-control @error('joining_date') is-invalid @enderror" id="joiningDate" value="{{ old('joining_date') }}" required>
+                  @error('joining_date')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
                </div>
             </div>
          </div>
@@ -758,27 +519,31 @@
             <div class="row">
                <div class="col-12 mb-3">
                   <label class="form-label">Profile Picture</label>
-                  <input type="file" class="form-control" accept="image/*">
+                  <div id="currentProfileImage" class="mb-2" style="display: none;">
+                     <img id="editProfilePreview" src="" alt="Current Profile" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover;">
+                     <small class="d-block text-muted mt-1">Current Profile Picture</small>
+                  </div>
+                  <input type="file" class="form-control" accept="image/*" id="editProfilePicture">
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Full Name *</label>
-                  <input type="text" class="form-control" id="editFullName" required>
+                  <input type="text" class="form-control" id="editFullName">
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Father's Name *</label>
-                  <input type="text" class="form-control" id="editFatherName" required>
+                  <input type="text" class="form-control" id="editFatherName">
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">CNIC *</label>
-                  <input type="text" class="form-control" id="editCnic" placeholder="42101-1234567-1" required>
+                  <input type="text" class="form-control" id="editCnic" placeholder="42101-1234567-1">
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">Date of Birth *</label>
-                  <input type="date" class="form-control" id="editDob" required>
+                  <input type="date" class="form-control" id="editDob">
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">Gender *</label>
-                  <select class="form-control" id="editGender" required>
+                  <select class="form-control" id="editGender">
                      <option value="">Select Gender</option>
                      <option value="Male">Male</option>
                      <option value="Female">Female</option>
@@ -796,11 +561,11 @@
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Contact Number *</label>
-                  <input type="tel" class="form-control" id="editContact" placeholder="+92-300-1234567" required>
+                  <input type="tel" class="form-control" id="editContact" placeholder="+92-300-1234567">
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Email Address *</label>
-                  <input type="email" class="form-control" id="editEmail" placeholder="name@bbsutsd.edu.pk" required>
+                  <input type="email" class="form-control" id="editEmail" placeholder="name@bbsutsd.edu.pk">
                </div>
             </div>
          </div>
@@ -811,7 +576,7 @@
 
                <div class="col-12 mb-3">
                   <label class="form-label">Department *</label>
-                  <select class="form-control" id="editDepartment" required>
+                  <select class="form-control" id="editDepartment">
                      <option value="">Select Department</option>
                      <option value="Computer Science">Computer Science</option>
                      <option value="Electrical Engineering">Electrical Engineering</option>
@@ -826,7 +591,7 @@
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Designation *</label>
-                  <select class="form-control" id="editDesignation" required>
+                  <select class="form-control" id="editDesignation">
                      <option value="">Select Designation</option>
                      <option value="Professor">Professor</option>
                      <option value="Associate Professor">Associate Professor</option>
@@ -838,11 +603,11 @@
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Experience (Years) *</label>
-                  <input type="number" class="form-control" id="editExperience" min="0" required>
+                  <input type="number" class="form-control" id="editExperience" min="0">
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Joining Date *</label>
-                  <input type="date" class="form-control" id="editJoiningDate" required>
+                  <input type="date" class="form-control" id="editJoiningDate">
                </div>
             </div>
          </div>
@@ -865,7 +630,14 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
          </div>
          <div class="modal-body">
-            <form id="bulkUploadForm" enctype="multipart/form-data">
+            <div class="mb-3">
+               <button type="button" class="btn btn-outline-secondary btn-sm" onclick="downloadTemplate()">
+                  <i class="fas fa-download me-1"></i> Download CSV Template
+               </button>
+               <small class="d-block text-muted mt-1">Download the template to see the required format</small>
+            </div>
+            <form id="bulkUploadForm" action="{{ route('faculty.bulk-upload') }}" method="POST" enctype="multipart/form-data">
+               @csrf
                <div class="mb-3">
                   <label class="form-label">Upload Excel/CSV File</label>
                   <input type="file" class="form-control" name="facultyFile" accept=".csv, .xlsx" required>
@@ -954,36 +726,72 @@
        document.getElementById('editNextBtn').style.display = 'block';
        document.getElementById('editSubmitBtn').style.display = 'none';
 
+       // Fetch faculty data via AJAX
+       fetch(`/faculty/edit/${teacherId}`, {
+           method: 'GET',
+           headers: {
+               'Accept': 'application/json',
+               'X-Requested-With': 'XMLHttpRequest'
+           }
+       })
+       .then(response => response.json())
+       .then(data => {
+           // Populate form fields with fetched data
+           const faculty = data.faculty;
+
+           document.getElementById('editFullName').value = faculty.user?.name || '';
+           document.getElementById('editFatherName').value = faculty.user?.father_name || '';
+           document.getElementById('editEmail').value = faculty.user?.email || '';
+           document.getElementById('editContact').value = faculty.user?.phone_number || '';
+           document.getElementById('editCnic').value = faculty.user?.cnic || '';
+           document.getElementById('editDob').value = faculty.user?.date_of_birth || '';
+           document.getElementById('editGender').value = faculty.user?.gender || '';
+           document.getElementById('editMaritalStatus').value = faculty.user?.marital_status || '';
+           document.getElementById('editDesignation').value = faculty.designation_id || '';
+           document.getElementById('editExperience').value = faculty.total_experience || '';
+           document.getElementById('editJoiningDate').value = faculty.joining_date || '';
+           
+           // Populate department dropdown dynamically
+           const departmentSelect = document.getElementById('editDepartment');
+           departmentSelect.innerHTML = '<option value="">Select Department</option>';
+           data.departments.forEach(dept => {
+               const option = document.createElement('option');
+               option.value = dept.id;
+               option.textContent = dept.department_name;
+               if (faculty.department?.id == dept.id) {
+                   option.selected = true;
+               }
+               departmentSelect.appendChild(option);
+           });
+           
+           // Display current profile image
+           const profileImage = faculty.user?.profile_picture;
+           const currentImageDiv = document.getElementById('currentProfileImage');
+           const profilePreview = document.getElementById('editProfilePreview');
+           
+           if (profileImage) {
+               profilePreview.src = `/${profileImage}`;
+               currentImageDiv.style.display = 'block';
+           } else {
+               currentImageDiv.style.display = 'none';
+           }
+           
+           // Store teacher ID for form submission
+           document.getElementById('editTeacherForm').setAttribute('data-teacher-id', teacherId);
+       })
+       .catch(error => {
+           console.error('Error fetching faculty data:', error);
+           Swal.fire({
+               title: 'Error!',
+               text: 'Could not load faculty data.',
+               icon: 'error',
+               confirmButtonText: 'OK'
+           });
+       });
+
        // Show edit offcanvas
        var offcanvas = new bootstrap.Offcanvas(document.getElementById('editTeacherOffcanvas'));
        offcanvas.show();
-
-       // Populate form fields based on teacherId
-       if(teacherId === 1) {
-           document.getElementById('editFullName').value = 'Dr. Muhammad Ahmed Khan';
-           document.getElementById('editEmail').value = 'ahmed.khan@bbsutsd.edu.pk';
-           document.getElementById('editContact').value = '+92-300-1234567';
-           document.getElementById('editCnic').value = '42101-1234567-1';
-           document.getElementById('editFacultyId').value = 'BBSU-CS-001';
-           document.getElementById('editDepartment').value = 'Computer Science';
-           document.getElementById('editDesignation').value = 'Professor';
-       } else if(teacherId === 2) {
-           document.getElementById('editFullName').value = 'Prof. Fatima Ali Shah';
-           document.getElementById('editEmail').value = 'fatima.shah@bbsutsd.edu.pk';
-           document.getElementById('editContact').value = '+92-301-2345678';
-           document.getElementById('editCnic').value = '42101-7654321-2';
-           document.getElementById('editFacultyId').value = 'BBSU-EE-002';
-           document.getElementById('editDepartment').value = 'Electrical Engineering';
-           document.getElementById('editDesignation').value = 'Associate Professor';
-       } else if(teacherId === 3) {
-           document.getElementById('editFullName').value = 'Dr. Hassan Ali Memon';
-           document.getElementById('editEmail').value = 'hassan.memon@bbsutsd.edu.pk';
-           document.getElementById('editContact').value = '+92-302-3456789';
-           document.getElementById('editCnic').value = '42101-9876543-3';
-           document.getElementById('editFacultyId').value = 'BBSU-ME-003';
-           document.getElementById('editDepartment').value = 'Mechanical Engineering';
-           document.getElementById('editDesignation').value = 'Assistant Professor';
-       }
    }
 
    // Function to handle delete teacher with SweetAlert
@@ -999,60 +807,108 @@
            cancelButtonText: 'Cancel'
        }).then((result) => {
            if (result.isConfirmed) {
-               // Here you would typically make an AJAX call to delete the teacher
-               // For demo purposes, we'll just show success message
-               Swal.fire({
-                   title: 'Deleted!',
-                   text: `${teacherName} has been deleted successfully.`,
-                   icon: 'success',
-                   timer: 2000,
-                   showConfirmButton: false
-               }).then(() => {
-                   // Reload page or remove row from table
-                   location.reload();
+               fetch(`{{ url('/faculty') }}/${teacherId}`, {
+                   method: 'DELETE',
+                   headers: {
+                       'Accept': 'application/json',
+                       'X-Requested-With': 'XMLHttpRequest',
+                       'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                   }
+               })
+               .then(response => response.json())
+               .then(data => {
+                   if (data.success) {
+                       Swal.fire({
+                           title: 'Deleted!',
+                           text: data.message,
+                           icon: 'success',
+                           timer: 2000,
+                           showConfirmButton: false
+                       }).then(() => {
+                           // Remove the row from table instead of reloading
+                           const tableRow = document.querySelector(`tr:has(input[id="customCheckBox${teacherId}"])`);
+                           if (tableRow) tableRow.remove();
+                           
+                           // Remove card from card view
+                           const cardElement = document.querySelector(`button[onclick="deleteTeacher(${teacherId}, '${teacherName}')"]`)?.closest('.col-xl-4');
+                           if (cardElement) cardElement.remove();
+                       });
+                   } else {
+                       Swal.fire('Error!', data.message, 'error');
+                   }
+               })
+               .catch(error => {
+                   console.error('Delete error:', error);
+                   Swal.fire('Error!', 'Failed to delete faculty member.', 'error');
                });
            }
        });
    }
 
-   // Handle add form submission
-   document.getElementById('addTeacherForm').addEventListener('submit', function(e) {
-       e.preventDefault();
+   // Form will submit normally to the server
 
-       // Here you would typically send data to server
-       // For demo purposes, we'll just show success message
-       Swal.fire({
-           title: 'Success!',
-           text: 'Faculty member has been added successfully.',
-           icon: 'success',
-           timer: 2000,
-           showConfirmButton: false
-       }).then(() => {
-           // Close offcanvas and reload page
-           var offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('addTeacherOffcanvas'));
-           offcanvas.hide();
-           location.reload();
-       });
+   // Debug: Check if form exists
+   document.addEventListener('DOMContentLoaded', function() {
+       const form = document.getElementById('editTeacherForm');
+       console.log('Edit form found:', form);
+       if (form) {
+           console.log('Form action:', form.action);
+           console.log('Form method:', form.method);
+       }
    });
 
    // Handle edit form submission
-   document.getElementById('editTeacherForm').addEventListener('submit', function(e) {
-       e.preventDefault();
+   document.addEventListener('submit', function(e) {
+       console.log('Any form submitted:', e.target.id);
+       if (e.target.id === 'editTeacherForm') {
+           e.preventDefault();
+           console.log('Edit form submitted!');
+           
+           const teacherId = e.target.getAttribute('data-teacher-id');
+           console.log('Teacher ID:', teacherId);
 
-       // Here you would typically send data to server
-       // For demo purposes, we'll just show success message
-       Swal.fire({
-           title: 'Updated!',
-           text: 'Faculty member has been updated successfully.',
-           icon: 'success',
-           timer: 2000,
-           showConfirmButton: false
-       }).then(() => {
-           // Close offcanvas and reload page
-           var offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('editTeacherOffcanvas'));
-           offcanvas.hide();
-           location.reload();
-       });
+           const formData = new FormData();
+           formData.append('name', document.getElementById('editFullName').value);
+           formData.append('father_name', document.getElementById('editFatherName').value);
+           formData.append('email', document.getElementById('editEmail').value);
+           formData.append('phone_number', document.getElementById('editContact').value);
+           formData.append('cnic', document.getElementById('editCnic').value);
+           formData.append('date_of_birth', document.getElementById('editDob').value);
+           formData.append('gender', document.getElementById('editGender').value);
+           formData.append('marital_status', document.getElementById('editMaritalStatus').value);
+           formData.append('department_id', document.getElementById('editDepartment').value);
+           formData.append('designation_id', document.getElementById('editDesignation').value);
+           formData.append('experience', document.getElementById('editExperience').value);
+           formData.append('joining_date', document.getElementById('editJoiningDate').value);
+           formData.append('_method', 'PUT');
+           formData.append('_token', document.querySelector('meta[name="csrf-token"]').getAttribute('content'));
+
+           fetch(`{{ url('/faculty/update') }}/${teacherId}`, {
+               method: 'POST',
+               headers: {
+                   'Accept': 'application/json',
+                   'X-Requested-With': 'XMLHttpRequest'
+               },
+               body: formData
+           })
+           .then(res => res.json())
+           .then(data => {
+               if (data.success) {
+                   Swal.fire({
+                       icon: 'success',
+                       title: 'Updated',
+                       text: data.message,
+                       timer: 2000,
+                       showConfirmButton: false
+                   }).then(() => location.reload());
+               } else {
+                   Swal.fire('Error', data.message, 'error');
+               }
+           })
+           .catch(() => {
+               Swal.fire('Error', 'Update failed', 'error');
+           });
+       }
    });
 
    // Reset forms when offcanvas is hidden
@@ -1101,5 +957,357 @@
            document.getElementById('editPermanentAddress').value = '';
        }
    });
+   
+   // Toggle Filters
+   document.getElementById('toggleFilters')?.addEventListener('click', function() {
+       const filterCard = document.getElementById('filterCard');
+       if (filterCard.style.display === 'none') {
+           filterCard.style.display = 'block';
+       } else {
+           filterCard.style.display = 'none';
+       }
+   });
+
+   // Reset filters
+   document.getElementById('resetFilters')?.addEventListener('click', function() {
+       document.getElementById('searchInput').value = '';
+       document.getElementById('departmentFilter').value = '';
+       document.getElementById('designationFilter').value = '';
+       document.getElementById('statusFilter').value = '';
+       performSearch();
+   });
+   
+let searchTimeout;
+
+function performSearch() {
+    const filters = {
+        search: document.getElementById('searchInput')?.value || '',
+        department: document.getElementById('departmentFilter')?.value || '',
+        designation: document.getElementById('designationFilter')?.value || '',
+        status: document.getElementById('statusFilter')?.value || ''
+    };
+    
+    console.log('Performing search with filters:', filters);
+
+    const params = new URLSearchParams(filters);
+
+    fetch(`{{ route('faculty.index') }}?${params.toString()}`, {
+        method: 'GET',
+        headers: {
+            'Accept': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(res => {
+        console.log('Response status:', res.status);
+        return res.json();
+    })
+    .then(data => {
+        console.log('Response data:', data);
+        if (data.success) {
+            console.log('Updating faculty list with', data.faculties.length, 'results');
+            updateFacultyList(data.faculties);
+        }
+    })
+    .catch(err => {
+        console.error('Search error:', err);
+    });
+}
+
+function updateFacultyList(faculties) {
+    // Update Card View
+    const cardContainer = document.querySelector('#pills-list .row');
+    cardContainer.innerHTML = '';
+    
+    // Update Table View
+    const tableBody = document.querySelector('#pills-colm tbody');
+    tableBody.innerHTML = '';
+
+    if (faculties.length === 0) {
+        cardContainer.innerHTML = '<div class="col-12 text-center text-muted">No faculty found</div>';
+        tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">No faculty found</td></tr>';
+        return;
+    }
+
+    faculties.forEach(faculty => {
+        // Card View HTML
+        cardContainer.innerHTML += `
+        <div class="col-xl-4 col-lg-6 col-sm-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-use-box">
+                        <div class="card__text">
+                            <h4 class="mb-0">${faculty.user.name}</h4>
+                            <small class="text-muted">Faculty ID: BBSU-${faculty.department?.department_name?.substring(0,2) || 'GEN'}-${String(faculty.id).padStart(3, '0')}</small><br>
+                            <small class="text-primary">${faculty.user.email}</small>
+                        </div>
+                        <ul class="post-pos">
+                            <li><span class="card__info__stats">Department: </span><span>${faculty.department?.department_name || 'N/A'}</span></li>
+                            <li><span class="card__info__stats">Status: </span><span>${faculty.user.status || 'Active'}</span></li>
+                        </ul>
+                        <div>
+                            <button class="btn btn-primary btn-sm me-2" onclick="editTeacher(${faculty.id})">
+                                <i class="fas fa-edit me-1"></i>Edit
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteTeacher(${faculty.id}, '${faculty.user.name}')">
+                                <i class="fas fa-trash me-1"></i>Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+        
+        // Table View HTML
+        tableBody.innerHTML += `
+        <tr>
+            <td><div class="form-check custom-checkbox"><input type="checkbox" class="form-check-input" id="customCheckBox${faculty.id}"><label class="form-check-label" for="customCheckBox${faculty.id}"></label></div></td>
+            <td>
+                <div class="d-flex align-items-center">
+                    <img src="../assets/images/contacts/pic2.jpg" class="avatar rounded-circle" alt="">
+                    <div class="ms-2">
+                        <p class="mb-0">${faculty.user.name}</p>
+                        <small class="text-muted">Faculty ID: BBSU-${faculty.department?.department_name?.substring(0,2) || 'GEN'}-${String(faculty.id).padStart(3, '0')}</small><br>
+                        <small class="text-primary">${faculty.user.email}</small>
+                    </div>
+                </div>
+            </td>
+            <td>${faculty.department?.department_name || 'N/A'}</td>
+            <td>${faculty.designation_id || ''}</td>
+            <td>${faculty.user.phone_number || ''}</td>
+            <td><span class="badge badge-${faculty.user.status === 'Active' ? 'primary' : 'secondary'} light border-0">${faculty.user.status || 'Active'}</span></td>
+            <td>
+                <div class="dropdown">
+                    <div class="btn-link" data-bs-toggle="dropdown">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#737B8B" stroke-width="2"></path></svg>
+                    </div>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <a class="dropdown-item" href="javascript:void(0);" onclick="editTeacher(${faculty.id})">Edit</a>
+                        <a class="dropdown-item" href="javascript:void(0);" onclick="deleteTeacher(${faculty.id}, '${faculty.user.name}')">Delete</a>
+                    </div>
+                </div>
+            </td>
+        </tr>`;
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    console.log('DOM Content Loaded - Setting up search');
+    
+    const searchInput = document.getElementById('searchInput');
+    const departmentFilter = document.getElementById('departmentFilter');
+    const designationFilter = document.getElementById('designationFilter');
+    const statusFilter = document.getElementById('statusFilter');
+    
+    console.log('Elements found:', {
+        searchInput: !!searchInput,
+        departmentFilter: !!departmentFilter,
+        designationFilter: !!designationFilter,
+        statusFilter: !!statusFilter
+    });
+
+    if (searchInput) {
+        console.log('Adding input listener to search');
+        searchInput.addEventListener('input', function () {
+            console.log('Search input changed:', this.value);
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(performSearch, 300);
+        });
+    }
+
+    if (departmentFilter) {
+        console.log('Adding change listener to department filter');
+        departmentFilter.addEventListener('change', function() {
+            console.log('Department filter changed:', this.value);
+            performSearch();
+        });
+    }
+    
+    if (designationFilter) {
+        console.log('Adding change listener to designation filter');
+        designationFilter.addEventListener('change', function() {
+            console.log('Designation filter changed:', this.value);
+            performSearch();
+        });
+    }
+    
+    if (statusFilter) {
+        console.log('Adding change listener to status filter');
+        statusFilter.addEventListener('change', function() {
+            console.log('Status filter changed:', this.value);
+            performSearch();
+        });
+    }
+});
+
+function downloadTemplate() {
+    const csvContent = `name,email,father_name,cnic,date_of_birth,gender,phone_number,marital_status,department_id,designation_id,experience,joining_date,profile_image
+John Doe,john@bbsutsd.edu.pk,John Father,42101-1234567-1,1990-01-15,Male,+92-300-1234567,Single,Computer Science,Professor,5,2024-01-01,john_doe.jpg
+Jane Smith,jane@bbsutsd.edu.pk,Jane Father,42101-7654321-2,1985-05-20,Female,+92-301-7654321,Married,Electrical Engineering,Associate Professor,8,2023-06-15,jane_smith.jpg`;
+    
+    const blob = new Blob([csvContent], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'faculty_template.csv';
+    a.click();
+    window.URL.revokeObjectURL(url);
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    console.log('DOM Content Loaded - Setting up search');
+    
+    const searchInput = document.getElementById('searchInput');
+    const departmentFilter = document.getElementById('departmentFilter');
+    const designationFilter = document.getElementById('designationFilter');
+    const statusFilter = document.getElementById('statusFilter');
+    
+    console.log('Elements found:', {
+        searchInput: !!searchInput,
+        departmentFilter: !!departmentFilter,
+        designationFilter: !!designationFilter,
+        statusFilter: !!statusFilter
+    });
+
+    if (searchInput) {
+        console.log('Adding input listener to search');
+        searchInput.addEventListener('input', function () {
+            console.log('Search input changed:', this.value);
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(performSearch, 300);
+        });
+    }
+
+    if (departmentFilter) {
+        console.log('Adding change listener to department filter');
+        departmentFilter.addEventListener('change', function() {
+            console.log('Department filter changed:', this.value);
+            performSearch();
+        });
+    }
+    
+    if (designationFilter) {
+        console.log('Adding change listener to designation filter');
+        designationFilter.addEventListener('change', function() {
+            console.log('Designation filter changed:', this.value);
+            performSearch();
+        });
+    }
+    
+    if (statusFilter) {
+        console.log('Adding change listener to status filter');
+        statusFilter.addEventListener('change', function() {
+            console.log('Status filter changed:', this.value);
+            performSearch();
+        });
+    }
+    
+    // Bulk upload form handler
+    const bulkUploadForm = document.getElementById('bulkUploadForm');
+    if (bulkUploadForm) {
+        console.log('Bulk upload form found');
+        bulkUploadForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            console.log('Form submitted');
+            
+            const fileInput = this.querySelector('input[name="facultyFile"]');
+            if (!fileInput.files.length) {
+                Swal.fire('Error!', 'Please select a CSV file to upload.', 'error');
+                return;
+            }
+            
+            console.log('File selected:', fileInput.files[0].name);
+            
+            const formData = new FormData(this);
+            
+            // Show loading
+            Swal.fire({
+                title: 'Uploading...',
+                text: 'Please wait while we process your file.',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+            
+            console.log('Making request to:', '{{ route("faculty.bulk-upload") }}');
+            console.log('FormData contents:');
+            for (let pair of formData.entries()) {
+                console.log(pair[0] + ': ' + pair[1]);
+            }
+            
+            fetch('{{ route("faculty.bulk-upload") }}', {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: formData
+            })
+            .then(response => {
+                console.log('Response status:', response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log('Response data:', data);
+                Swal.close();
+                
+                if (data.success || data.uploaded > 0) {
+                    let errorDetails = '';
+                    if (data.errors > 0 && data.error_details) {
+                        errorDetails = '<br><br><strong>Errors:</strong><br>' + data.error_details.slice(0, 5).join('<br>');
+                        if (data.error_details.length > 5) {
+                            errorDetails += '<br>... and ' + (data.error_details.length - 5) + ' more errors';
+                        }
+                    }
+                    
+                    Swal.fire({
+                        icon: data.errors > 0 ? 'warning' : 'success',
+                        title: data.uploaded > 0 ? 'Upload Completed!' : 'Upload Failed!',
+                        html: `<p><strong>Uploaded:</strong> ${data.uploaded || 0} records</p>${data.errors > 0 ? `<p><strong>Failed:</strong> ${data.errors} records</p>` : ''}${errorDetails}`,
+                        confirmButtonText: 'OK',
+                        width: '600px'
+                    }).then(() => {
+                        document.getElementById('bulkUploadModal').querySelector('.btn-close').click();
+                        location.reload();
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Upload Failed!',
+                        text: data.message,
+                        confirmButtonText: 'OK'
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Upload error:', error);
+                Swal.close();
+                Swal.fire('Error!', 'Upload failed. Please check console for details.', 'error');
+            });
+        });
+    } else {
+        console.log('Bulk upload form NOT found');
+    }
+    
+    console.log('performSearch function exists:', typeof performSearch === 'function');
+    console.log('CSRF token:', document.querySelector('meta[name="csrf-token"]')?.getAttribute('content'));
+});
+
+// Function to download CSV template
+function downloadTemplate() {
+    const csvContent = `name,email,father_name,cnic,date_of_birth,gender,phone_number,marital_status,department_id,designation_id,experience,joining_date,profile_image
+John Doe,john@bbsutsd.edu.pk,John Father,42101-1234567-1,1990-01-15,Male,+92-300-1234567,Single,Computer Science,Professor,5,2024-01-01,john_doe.jpg
+Jane Smith,jane@bbsutsd.edu.pk,Jane Father,42101-7654321-2,1985-05-20,Female,+92-301-7654321,Married,Electrical Engineering,Associate Professor,8,2023-06-15,jane_smith.jpg`;
+    
+    const blob = new Blob([csvContent], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'faculty_template.csv';
+    a.click();
+    window.URL.revokeObjectURL(url);
+}
+
+
 </script>
 

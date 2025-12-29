@@ -309,7 +309,11 @@
                                     aria-expanded="false">
                                     <div class="header-info2 d-flex align-items-center">
                                         <div class="header-media">
-                                            <img src="../assets/images/user.jpg" alt="" />
+                                            @if(Auth::user()->profile_picture)
+                                                <img src="{{ asset(Auth::user()->profile_picture) }}" alt="" />
+                                            @else
+                                                <img src="{{ asset('assets/images/user.jpg') }}" alt="" />
+                                            @endif
                                         </div>
                                     </div>
                                 </a>
@@ -317,10 +321,14 @@
                                     <div class="card border-0 mb-0">
                                         <div class="card-header py-2">
                                             <div class="products">
-                                                <img src="../assets/images/user.jpg" class="avatar avatar-md" alt="" />
+                                                @if(Auth::user()->profile_picture)
+                                                    <img src="{{ asset(Auth::user()->profile_picture) }}" class="avatar avatar-md" alt="" />
+                                                @else
+                                                    <img src="{{ asset('assets/images/user.jpg') }}" class="avatar avatar-md" alt="" />
+                                                @endif
                                                 <div>
-                                                    <h6>Hanuman Prajapati</h6>
-                                                    <span>Web Designer</span>
+                                                    <h6>{{ Auth::user()->name }}</h6>
+                                                    <span>{{ Auth::user()->role->name ?? Auth::user()->type ?? 'User' }}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -371,16 +379,19 @@ if (strpos($current_file, "/students/index.php") !== false) {
 
                                                 <span class="ms-2">Settings </span>
                                             </a>
-                                            <a href="page-login.html" class="dropdown-item ai-icon">
-                                                <svg class="logout-svg" xmlns="http://www.w3.org/2000/svg" width="18"
-                                                    height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                                                    <polyline points="16 17 21 12 16 7"></polyline>
-                                                    <line x1="21" y1="12" x2="9" y2="12"></line>
-                                                </svg>
-                                                <span class="ms-2 text-danger">Logout </span>
-                                            </a>
+                                            <form method="POST" action="{{ route('logout') }}" style="display: inline;">
+                                                @csrf
+                                                <button type="submit" class="dropdown-item ai-icon" style="border: none; background: none; width: 100%; text-align: left;">
+                                                    <svg class="logout-svg" xmlns="http://www.w3.org/2000/svg" width="18"
+                                                        height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                                        <polyline points="16 17 21 12 16 7"></polyline>
+                                                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                                                    </svg>
+                                                    <span class="ms-2 text-danger">Logout </span>
+                                                </button>
+                                            </form>
                                         </div>
                                     </div>
                                 </div>

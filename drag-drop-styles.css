@@ -1,0 +1,24 @@
+.drop-zone {
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.drop-zone:hover, 
+.drop-zone.dragover {
+  border-color: #007bff;
+  background-color: #f8f9fa;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  margin-bottom: 5px;
+  background-color: #f8f9fa;
+}

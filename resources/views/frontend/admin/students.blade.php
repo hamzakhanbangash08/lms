@@ -1,5 +1,16 @@
 @extends('frontend.layouts.main_master')
 @section('content')
+@if(session('success'))
+<script>
+    Swal.fire({
+        title: 'Success!',
+        text: '{{ session('success') }}',
+        icon: 'success',
+        timer: 3000,
+        showConfirmButton: false
+    });
+</script>
+@endif
 <div class="content-body">
    <!-- row -->
    <div class="container-fluid">
@@ -100,18 +111,19 @@
             <!-- Card View -->
             <div class="tab-pane fade" id="pills-list" role="tabpanel">
                <div class="row">
+                  @foreach ($students as $student)
                   <div class="col-xl-4 col-lg-6 col-sm-6">
                      <div class="card">
                         <div class="card-body">
                            <div class="card-use-box">
                               <div class="crd-bx-img">
-                                 <img src="../assets/images/profile/friends/f4.jpg" class="rounded-circle" alt="">
+                                 <img src="{{ $student->user->profile_picture ? '../' . $student->user->profile_picture : '../assets/images/profile/friends/f4.jpg' }}" class="rounded-circle" alt="">
                                  <div class="active"></div>
                               </div>
                               <div class="card__text">
-                                 <h4 class="mb-0">Ali Raza</h4>
-                                 <small class="text-muted">Student ID: BBSU-CS-2021-001</small><br>
-                                 <small class="text-primary">ali.raza@student.bbsutsd.edu.pk</small>
+                                 <h4 class="mb-0">{{ $student->user->name }}</h4>
+                                 <small class="text-muted">Student ID: {{ $student->student_id ?? 'N/A' }}</small><br>
+                                 <small class="text-primary">{{ $student->user->email }}</small>
                               </div>
                               <ul class="card__info">
                                  <li>
@@ -130,22 +142,22 @@
                               <ul class="post-pos">
                                  <li>
                                     <span class="card__info__stats">Department: </span>
-                                    <span>BS Computer Science</span>
+                                    <span>{{ $student->department->department_name ?? 'N/A' }}</span>
                                  </li>
                                  <li>
                                     <span class="card__info__stats">Year: </span>
-                                    <span>3rd Year</span>
+                                    <span>{{ $student->semester ? $student->semester->semester_name : 'N/A' }}</span>
                                  </li>
                                  <li>
                                     <span class="card__info__stats">Enrollment Date: </span>
-                                    <span>15 Aug 2021</span>
+                                    <span>{{ $student->created_at ? $student->created_at->format('d M Y') : 'N/A' }}</span>
                                  </li>
                               </ul>
                               <div>
-                                 <button class="btn btn-primary btn-sm me-2" onclick="editStudent(1)">
+                                 <button class="btn btn-primary btn-sm me-2" onclick="editStudent({{ $student->id }})">
                                  <i class="fas fa-edit me-1"></i>Edit
                                  </button>
-                                 <button class="btn btn-danger btn-sm" onclick="deleteStudent(1, 'Ali Raza')">
+                                 <button class="btn btn-danger btn-sm" onclick="deleteStudent({{ $student->id }}, '{{ $student->user->name }}')">
                                  <i class="fas fa-trash me-1"></i>Delete
                                  </button>
                               </div>
@@ -153,276 +165,7 @@
                         </div>
                      </div>
                   </div>
-                  <!-- Student Card 2 -->
-                  <div class="col-xl-4 col-lg-6 col-sm-6">
-                     <div class="card">
-                        <div class="card-body">
-                           <div class="card-use-box">
-                              <div class="crd-bx-img">
-                                 <img src="../assets/images/user1.jpg" class="rounded-circle" alt="">
-                                 <div class="active"></div>
-                              </div>
-                              <div class="card__text">
-                                 <h4 class="mb-0">Sara Ahmed</h4>
-                                 <small class="text-muted">Student ID: BBSU-EE-2020-004</small><br>
-                                 <small class="text-primary">sara.ahmed@student.bbsutsd.edu.pk</small>
-                              </div>
-                              <ul class="card__info">
-                                 <li>
-                                    <span class="card__info__stats">7</span>
-                                    <span>Enrolled Courses</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">80</span>
-                                    <span>Credits</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">5</span>
-                                    <span>Projects</span>
-                                 </li>
-                              </ul>
-                              <ul class="post-pos">
-                                 <li>
-                                    <span class="card__info__stats">Department: </span>
-                                    <span>BS Electrical Engineering</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">Year: </span>
-                                    <span>4th Year</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">Enrollment Date: </span>
-                                    <span>10 Sep 2020</span>
-                                 </li>
-                              </ul>
-                              <div>
-                                 <button class="btn btn-primary btn-sm me-2" onclick="editStudent(2)">
-                                 <i class="fas fa-edit me-1"></i>Edit
-                                 </button>
-                                 <button class="btn btn-danger btn-sm" onclick="deleteStudent(2, 'Sara Ahmed')">
-                                 <i class="fas fa-trash me-1"></i>Delete
-                                 </button>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
-                  <!-- Student Card 3 -->
-                  <div class="col-xl-4 col-lg-6 col-sm-6">
-                     <div class="card">
-                        <div class="card-body">
-                           <div class="card-use-box">
-                              <div class="crd-bx-img">
-                                 <img src="../assets/images/profile/friends/f4.jpg" class="rounded-circle" alt="">
-                                 <div class="active"></div>
-                              </div>
-                              <div class="card__text">
-                                 <h4 class="mb-0">Hassan Ali</h4>
-                                 <small class="text-muted">Student ID: BBSU-ME-2021-009</small><br>
-                                 <small class="text-primary">hassan.ali@student.bbsutsd.edu.pk</small>
-                              </div>
-                              <ul class="card__info">
-                                 <li>
-                                    <span class="card__info__stats">5</span>
-                                    <span>Enrolled Courses</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">60</span>
-                                    <span>Credits</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">2</span>
-                                    <span>Projects</span>
-                                 </li>
-                              </ul>
-                              <ul class="post-pos">
-                                 <li>
-                                    <span class="card__info__stats">Department: </span>
-                                    <span>BS Mechanical Engineering</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">Year: </span>
-                                    <span>2nd Year</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">Enrollment Date: </span>
-                                    <span>5 Oct 2021</span>
-                                 </li>
-                              </ul>
-                              <div>
-                                 <button class="btn btn-primary btn-sm me-2" onclick="editStudent(3)">
-                                 <i class="fas fa-edit me-1"></i>Edit
-                                 </button>
-                                 <button class="btn btn-danger btn-sm" onclick="deleteStudent(3, 'Hassan Ali')">
-                                 <i class="fas fa-trash me-1"></i>Delete
-                                 </button>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
-                  <!-- Student Card 4 -->
-                  <div class="col-xl-4 col-lg-6 col-sm-6">
-                     <div class="card">
-                        <div class="card-body">
-                           <div class="card-use-box">
-                              <div class="crd-bx-img">
-                                 <img src="../assets/images/profile/friends/f3.jpg" class="rounded-circle" alt="">
-                                 <div class="active"></div>
-                              </div>
-                              <div class="card__text">
-                                 <h4 class="mb-0">Noor Fatima</h4>
-                                 <small class="text-muted">Student ID: BBSU-IT-2022-003</small><br>
-                                 <small class="text-primary">noor.fatima@student.bbsutsd.edu.pk</small>
-                              </div>
-                              <ul class="card__info">
-                                 <li>
-                                    <span class="card__info__stats">6</span>
-                                    <span>Enrolled Courses</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">50</span>
-                                    <span>Credits</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">1</span>
-                                    <span>Projects</span>
-                                 </li>
-                              </ul>
-                              <ul class="post-pos">
-                                 <li>
-                                    <span class="card__info__stats">Department: </span>
-                                    <span>BS Information Technology</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">Year: </span>
-                                    <span>1st Year</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">Enrollment Date: </span>
-                                    <span>20 Sep 2022</span>
-                                 </li>
-                              </ul>
-                              <div>
-                                 <button class="btn btn-primary btn-sm me-2" onclick="editStudent(4)">
-                                 <i class="fas fa-edit me-1"></i>Edit
-                                 </button>
-                                 <button class="btn btn-danger btn-sm" onclick="deleteStudent(4, 'Noor Fatima')">
-                                 <i class="fas fa-trash me-1"></i>Delete
-                                 </button>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
-                  <!-- Student Card 5 -->
-                  <div class="col-xl-4 col-lg-6 col-sm-6">
-                     <div class="card">
-                        <div class="card-body">
-                           <div class="card-use-box">
-                              <div class="crd-bx-img">
-                                 <img src="../assets/images/profile/friends/f4.jpg" class="rounded-circle" alt="">
-                                 <div class="active"></div>
-                              </div>
-                              <div class="card__text">
-                                 <h4 class="mb-0">Usman Tariq</h4>
-                                 <small class="text-muted">Student ID: BBSU-BBA-2020-005</small><br>
-                                 <small class="text-primary">usman.tariq@student.bbsutsd.edu.pk</small>
-                              </div>
-                              <ul class="card__info">
-                                 <li>
-                                    <span class="card__info__stats">8</span>
-                                    <span>Enrolled Courses</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">90</span>
-                                    <span>Credits</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">4</span>
-                                    <span>Projects</span>
-                                 </li>
-                              </ul>
-                              <ul class="post-pos">
-                                 <li>
-                                    <span class="card__info__stats">Department: </span>
-                                    <span>BBA</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">Year: </span>
-                                    <span>4th Year</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">Enrollment Date: </span>
-                                    <span>1 Oct 2020</span>
-                                 </li>
-                              </ul>
-                              <div>
-                                 <button class="btn btn-primary btn-sm me-2" onclick="editStudent(5)">
-                                 <i class="fas fa-edit me-1"></i>Edit
-                                 </button>
-                                 <button class="btn btn-danger btn-sm" onclick="deleteStudent(5, 'Usman Tariq')">
-                                 <i class="fas fa-trash me-1"></i>Delete
-                                 </button>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
-                  <!-- Student Card 6 -->
-                  <div class="col-xl-4 col-lg-6 col-sm-6">
-                     <div class="card">
-                        <div class="card-body">
-                           <div class="card-use-box">
-                              <div class="crd-bx-img">
-                                 <img src="../assets/images/profile/friends/f2.jpg" class="rounded-circle" alt="">
-                                 <div class="active"></div>
-                              </div>
-                              <div class="card__text">
-                                 <h4 class="mb-0">Ayesha Khan</h4>
-                                 <small class="text-muted">Student ID: BBSU-BSSE-2023-002</small><br>
-                                 <small class="text-primary">ayesha.khan@student.bbsutsd.edu.pk</small>
-                              </div>
-                              <ul class="card__info">
-                                 <li>
-                                    <span class="card__info__stats">5</span>
-                                    <span>Enrolled Courses</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">45</span>
-                                    <span>Credits</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">2</span>
-                                    <span>Projects</span>
-                                 </li>
-                              </ul>
-                              <ul class="post-pos">
-                                 <li>
-                                    <span class="card__info__stats">Department: </span>
-                                    <span>BS Software Engineering</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">Year: </span>
-                                    <span>1st Year</span>
-                                 </li>
-                                 <li>
-                                    <span class="card__info__stats">Enrollment Date: </span>
-                                    <span>12 Sep 2023</span>
-                                 </li>
-                              </ul>
-                              <div>
-                                 <button class="btn btn-primary btn-sm me-2" onclick="editStudent(6)">
-                                 <i class="fas fa-edit me-1"></i>Edit
-                                 </button>
-                                 <button class="btn btn-danger btn-sm" onclick="deleteStudent(6, 'Ayesha Khan')">
-                                 <i class="fas fa-trash me-1"></i>Delete
-                                 </button>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
+                  @endforeach
                </div>
             </div>
             <!-- Table View -->
@@ -452,7 +195,8 @@
                            </thead>
                            <tbody>
                               <!-- Student 1 -->
-                              <tr>
+                               @foreach ($students as $student )
+                                <tr>
                                  <td>
                                     <div class="form-check custom-checkbox">
                                        <input type="checkbox" class="form-check-input" id="stuCheck1" required="">
@@ -461,22 +205,22 @@
                                  </td>
                                  <td>
                                     <div class="d-flex align-items-center">
-                                       <img src="../assets/images/profile/friends/f4.jpg" class="avatar rounded-circle" alt="">
+                                       <img src="{{ $student->user->profile_picture ? '../' . $student->user->profile_picture : '../assets/images/profile/friends/f4.jpg' }}" class="avatar rounded-circle" alt="">
                                        <div class="ms-2">
                                           <a href="student-profile.php" class="text-decoration-none">
-                                             <p class="mb-0">Ali Raza</p>
+                                             <p class="mb-0">{{ $student->user->name }}</p>
                                           </a>
-                                          <small class="text-muted">Student ID: BBSU-CS-101</small><br>
-                                          <small class="text-primary">ali.raza@bbsutsd.edu.pk</small>
+                                          <small class="text-muted">{{$student->student_id ?? ''}}</small><br>
+                                          <small class="text-primary">{{ $student->user->email }}</small>
                                        </div>
-                                    </div>
+                                    </div>      
                                  </td>
-                                 <td> Muhammad Raza</td>
-                                 <td>Computer Science</td>
-                                 <td>2017-2021</td>
-                                 <td>Bachelor Program</td>
-                                 <td>6th</td>
-                                 <td>+92-300-9876543</td>
+                                 <td>{{ $student->user->father_name }}</td>
+                                 <td>{{ $student->department->department_name }}</td>
+                                 <td>{{ $student->batch->batch_name }}</td>
+                                 <td>{{ $student->program->program_title }}</td>
+                                 <td>{{ $student->semester ? $student->semester->semester_name : 'N/A' }}</td>
+                                 <td>{{ $student->user->phone_number }}</td>
                                  <td>
                                     <span class="badge badge-primary light border-0">
                                     Active <i class="fa fa-check-circle me-1"></i>
@@ -494,118 +238,15 @@
                                        <div class="dropdown-menu dropdown-menu-right">
                                           <a class="dropdown-item" href="student-profile.php">View</a>
                                           <a class="dropdown-item"
-                                             href="javascript:void(0);" onclick="editStudent(1)">
+                                             href="javascript:void(0);" onclick="editStudent({{ $student->id }})">
                                           Edit
                                           </a>
-                                          <a class="dropdown-item" href="javascript:void(0);" onclick="deleteStudent(1, 'Ali Raza')">Delete</a>
+                                          <a class="dropdown-item" href="javascript:void(0);" onclick="deleteStudent({{ $student->id }}, '{{ $student->user->name }}')">Delete</a>
                                        </div>
                                     </div>
                                  </td>
                               </tr>
-                              <!-- Student 2 -->
-                              <tr>
-                                 <td>
-                                    <div class="form-check custom-checkbox">
-                                       <input type="checkbox" class="form-check-input" id="stuCheck2" required="">
-                                       <label class="form-check-label" for="stuCheck2"></label>
-                                    </div>
-                                 </td>
-                                 <td>
-                                    <div class="d-flex align-items-center">
-                                       <img src="../assets/images/user1.jpg" class="avatar rounded-circle" alt="">
-                                       <div class="ms-2">
-                                          <a href="student-profile.php" class="text-decoration-none">
-                                             <p class="mb-0">Sara Khan</p>
-                                          </a>
-                                          <small class="text-muted">Student ID: BBSU-EE-102</small><br>
-                                          <small class="text-primary">sara.khan@bbsutsd.edu.pk</small>
-                                       </div>
-                                    </div>
-                                 </td>
-                                 <td>Ali Nawaz</td>
-                                 <td>Petroleum</td>
-                                 <td>2018-2021</td>
-                                 <td>DAE Program</td>
-                                 <td>4th</td>
-                                 <td>+92-301-7654321</td>
-                                 <td>
-                                    <span class="badge badge-primary light border-0">
-                                    Active <i class="fa fa-check-circle me-1"></i>
-                                    </span>
-                                 </td>
-                                 <td>
-                                    <div class="dropdown">
-                                       <div class="btn-link" data-bs-toggle="dropdown">
-                                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                             <path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                             <path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                             <path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                          </svg>
-                                       </div>
-                                       <div class="dropdown-menu dropdown-menu-right">
-                                          <a class="dropdown-item" href="student-profile.php">View</a>
-                                          <a class="dropdown-item"
-                                             href="javascript:void(0);"
-                                             onclick="editStudent(2)">
-                                          Edit
-                                          </a>
-                                          <a class="dropdown-item" href="javascript:void(0);" onclick="deleteStudent(2, 'Sara Khan')">Delete</a>
-                                       </div>
-                                    </div>
-                                 </td>
-                              </tr>
-                              <!-- Student 3 -->
-                              <tr>
-                                 <td>
-                                    <div class="form-check custom-checkbox">
-                                       <input type="checkbox" class="form-check-input" id="stuCheck3" required="">
-                                       <label class="form-check-label" for="stuCheck3"></label>
-                                    </div>
-                                 </td>
-                                 <td>
-                                    <div class="d-flex align-items-center">
-                                       <img src="../assets/images/profile/friends/f4.jpg" class="avatar rounded-circle" alt="">
-                                       <div class="ms-2">
-                                          <a href="student-profile.php" class="text-decoration-none">
-                                             <p class="mb-0">Hassan Ali</p>
-                                          </a>
-                                          <small class="text-muted">Student ID: BBSU-ME-103</small><br>
-                                          <small class="text-primary">hassan.ali@bbsutsd.edu.pk</small>
-                                       </div>
-                                    </div>
-                                 </td>
-                                 <td>Nawaz Ahmad</td>
-                                 <td> Artificial Intelligence</td>
-                                 <td>2023-2025</td>
-                                 <td>Master Programs</td>
-                                 <td>2nd</td>
-                                 <td>+92-302-5432109</td>
-                                 <td>
-                                    <span class="badge badge-warning light border-0">
-                                    On Leave <i class="fas fa-clock me-1"></i>
-                                    </span>
-                                 </td>
-                                 <td>
-                                    <div class="dropdown">
-                                       <div class="btn-link" data-bs-toggle="dropdown">
-                                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                             <path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                             <path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                             <path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                          </svg>
-                                       </div>
-                                       <div class="dropdown-menu dropdown-menu-right">
-                                          <a class="dropdown-item" href="student-profile.php">View</a>
-                                          <a class="dropdown-item"
-                                             href="javascript:void(0);"
-                                             onclick="editStudent(3)">
-                                          Edit
-                                          </a>
-                                          <a class="dropdown-item" href="javascript:void(0);" onclick="deleteStudent(3, 'Hassan Ali')">Delete</a>
-                                       </div>
-                                    </div>
-                                 </td>
-                              </tr>
+                               @endforeach
                               <!-- Repeat more students up to 6 -->
                            </tbody>
                         </table>
@@ -640,34 +281,35 @@
             </div>
          </div>
       </div>
-      <form id="addStudentForm">
+      <form id="addStudentForm" action="{{ route('students.store') }}" method="POST" enctype="multipart/form-data">
+         @csrf
          <!-- Step 1: Personal Information -->
          <div class="step-content active" id="step-1">
             <h6 class="mb-3">Personal Information</h6>
             <div class="row">
                <div class="col-12 mb-3">
                   <label class="form-label">Profile Picture</label>
-                  <input type="file" class="form-control" accept="image/*">
+                  <input type="file" class="form-control" name="profilePicture" id="profilePicture" accept="image/*">
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Full Name *</label>
-                  <input type="text" class="form-control" id="fullName" required>
+                  <input type="text" class="form-control" name="fullName" id="fullName" required>
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Father's Name *</label>
-                  <input type="text" class="form-control" id="fatherName" required>
+                  <input type="text" class="form-control" name="fatherName" id="fatherName" required>
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">CNIC / B-Form *</label>
-                  <input type="text" class="form-control" id="cnic" placeholder="42101-1234567-1" required>
+                  <input type="text" class="form-control" name="cnic" id="cnic" placeholder="42101-1234567-1" required>
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">Date of Birth *</label>
-                  <input type="date" class="form-control" id="dob" required>
+                  <input type="date" class="form-control" name="dob" id="dob" required>
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">Gender *</label>
-                  <select class="form-control" id="gender" required>
+                  <select class="form-control" name="gender" id="gender" required>
                      <option value="">Select Gender</option>
                      <option value="Male">Male</option>
                      <option value="Female">Female</option>
@@ -676,7 +318,7 @@
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">Blood Group</label>
-                  <select class="form-control" id="bloodGroup">
+                  <select class="form-control" name="bloodGroup" id="bloodGroup">
                      <option value="">Select Blood Group</option>
                      <option value="A+">A+</option>
                      <option value="A-">A-</option>
@@ -690,11 +332,11 @@
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Contact Number *</label>
-                  <input type="tel" class="form-control" id="contact" placeholder="+92-300-1234567" required>
+                  <input type="tel" class="form-control" name="contact" id="contact" placeholder="+92-300-1234567" required>
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Email Address</label>
-                  <input type="email" class="form-control" id="email" placeholder="student@bbsutsd.edu.pk">
+                  <input type="email" class="form-control" name="email" id="email" placeholder="student@bbsutsd.edu.pk">
                </div>
             </div>
          </div>
@@ -705,7 +347,7 @@
             <div class="row">
                <div class="col-12 mb-3">
                   <label class="form-label">Select Background *</label>
-                  <select class="form-control" id="background" required>
+                  <select class="form-control" name="background" id="background" required>
                   <option value="">Select Background</option>
                   <option value="fsc_free_medical">FSC- Pre Medical </option>
                   <option value="fsc_free_engineering">FSC- Pre Engineering </option>
@@ -715,75 +357,40 @@
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Select Program *</label>
-                  <select class="form-control" id="program" required>
+                  <select class="form-control" name="program" id="program" required>
                      <option value="">Select Program</option>
-                     <option value="Bachelor">Bachelor Programs (4 years)</option>
-                     <option value="Master">Master Programs</option>
-                     <option value="DAE">DAE Programs (3 years)</option>
-                     <option value="Short">Short Technical/Skill Courses (6 months)</option>
+                     @foreach($programs as $program)
+                        <option value="{{ $program->id }}">{{ $program->program_title }}</option>
+                     @endforeach
                   </select>
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Select Batch *</label>
-                  <select class="form-control" id="batch" required>
+                  <select class="form-control" name="batch" id="batch" required>
                      <option value="">Select Batch</option>
-                     <option value="Bachelor">2025</option>
-                     <option value="Master">2026</option>
-                     <option value="DAE">2027</option>
-                     <option value="Short">2028</option>
+                     @foreach($batches as $batch)
+                        <option value="{{ $batch->id }}">{{ $batch->batch_name }} ({{ $batch->session_year }})</option>
+                     @endforeach
                   </select>
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Select Department/Subject *</label>
-                  <select class="form-control" id="department" required>
+                  <select class="form-control" name="department" id="department" required>
                      <option value="">Select Department/Subject</option>
-                     <!-- Bachelor Programs -->
-                     <optgroup label="Bachelor Programs (4 years)">
-                        <option value="Civil Engineering">Civil Engineering</option>
-                        <option value="Electrical Engineering">Electrical Engineering</option>
-                        <option value="Mechanical Engineering">Mechanical Engineering</option>
-                        <option value="Electronics">Electronics</option>
-                        <option value="Robotics & AI Engineering Technology">Robotics & AI Engineering Technology</option>
-                        <option value="B.Sc. in Computer Science">B.Sc. in Computer Science</option>
-                        <option value="Artificial Intelligence">Artificial Intelligence</option>
-                        <option value="English">English</option>
-                        <option value="Physics">Physics</option>
-                     </optgroup>
-                     <!-- DAE Programs -->
-                     <optgroup label="DAE Programs (3 years)">
-                        <option value="Civil">Civil</option>
-                        <option value="Electrical">Electrical</option>
-                        <option value="Mechanical">Mechanical</option>
-                        <option value="Electronics">Electronics</option>
-                        <option value="Petroleum">Petroleum</option>
-                        <option value="Computer IT">Computer IT</option>
-                        <option value="Refrigeration & AC">Refrigeration & AC</option>
-                        <option value="Auto Diesel Tech">Auto Diesel Tech</option>
-                     </optgroup>
-                     <!-- Short Courses -->
-                     <optgroup label="Short Technical/Skill Courses (6 months)">
-                        <option value="Auto CAD">Auto CAD</option>
-                        <option value="Motor Cycle Mechanic">Motor Cycle Mechanic</option>
-                        <option value="Solar Technician">Solar Technician</option>
-                        <option value="Welding & Carpentry">Welding & Carpentry</option>
-                        <option value="Mobile Repair">Mobile Repair</option>
-                        <option value="Food Packaging">Food Packaging</option>
-                        <option value="Electrician">Electrician</option>
-                        <option value="Others">Others</option>
-                     </optgroup>
+                     <!-- Dynamic options will be loaded here -->
                   </select>
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Student ID *</label>
-                  <input type="text" class="form-control" id="studentId" placeholder="BBSU-CS-2025-001" required>
+                  <input type="text" class="form-control" name="studentId" id="studentId" placeholder="BBSU-CS-2025-001" required>
                </div>
                <div class="col-9 mb-3">
                   <label class="form-label">Admission Date *</label>
-                  <input type="date" class="form-control" id="admissionDate" required>
+                  <input type="date" class="form-control" name="admissionDate" id="admissionDate" required>
                </div>
                <div class="col-3 my-auto pt-3">
                   <div class="form-check">
-                     <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+                     <input class="form-check-input" type="checkbox" name="flexCheckDefault" value="1" id="flexCheckDefault">
                      <label class="form-check-label" for="flexCheckDefault">
                         Late Addmission
                      </label>
@@ -791,26 +398,21 @@
                </div>
                <div class="col-12 mb-3" id="admissionDateDiv" style="display: none;">
                <label class="form-label">Class Start Date *</label>
-               <input type="date" class="form-control start-date" id="admissionDate" required>
+               <input type="date" class="form-control start-date" id="classStartDate" required>
                </div>
 
                <div class="col-6 mb-3">
                   <label class="form-label">Semester</label>
-                  <select class="form-control" id="semester">
+                  <select class="form-control" name="semester" id="semester">
                      <option value="">Select Semester</option>
-                     <option value="1">1</option>
-                     <option value="2">2</option>
-                     <option value="3">3</option>
-                     <option value="4">4</option>
-                     <option value="5">5</option>
-                     <option value="6">6</option>
-                     <option value="7">7</option>
-                     <option value="8">8</option>
+                     @foreach($semesters as $semester)
+                        <option value="{{ $semester->id }}">{{ $semester->semester_name }}</option>
+                     @endforeach
                   </select>
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">Status</label>
-                  <select class="form-control" id="status">
+                  <select class="form-control" name="status" id="status">
                      <option value="Active">Active</option>
                      <option value="On Leave">On Leave</option>
                      <option value="Graduated">Graduated</option>
@@ -850,34 +452,37 @@
             </div>
          </div>
       </div>
-      <form id="editStudentForm">
+      <form id="editStudentForm" method="POST">
+         @csrf
+         @method('PUT')
+         <input type="hidden" id="studentIdEdit" name="student_id">
          <!-- Step 1: Personal Information -->
          <div class="step-content active" id="edit-step-1">
             <h6 class="mb-3">Personal Information</h6>
             <div class="row">
                <div class="col-12 mb-3">
                   <label class="form-label">Profile Picture</label>
-                  <input type="file" class="form-control" id="editProfilePicture" accept="image/*">
+                  <input type="file" class="form-control" name="profilePicture" id="editProfilePicture" accept="image/*">
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Full Name *</label>
-                  <input type="text" class="form-control" id="editFullName" required>
+                  <input type="text" class="form-control" name="fullName" id="editFullName" required>
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Father's Name *</label>
-                  <input type="text" class="form-control" id="editFatherName" required>
+                  <input type="text" class="form-control" name="fatherName" id="editFatherName" required>
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">CNIC / B-Form *</label>
-                  <input type="text" class="form-control" id="editCnic" placeholder="42101-1234567-1" required>
+                  <input type="text" class="form-control" name="cnic" id="editCnic" placeholder="42101-1234567-1" required>
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">Date of Birth *</label>
-                  <input type="date" class="form-control" id="editDob" required>
+                  <input type="date" class="form-control" name="dob" id="editDob" required>
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">Gender *</label>
-                  <select class="form-control" id="editGender" required>
+                  <select class="form-control" name="gender" id="editGender" required>
                      <option value="">Select Gender</option>
                      <option value="Male">Male</option>
                      <option value="Female">Female</option>
@@ -886,7 +491,7 @@
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">Blood Group</label>
-                  <select class="form-control" id="editBloodGroup">
+                  <select class="form-control" name="bloodGroup" id="editBloodGroup">
                      <option value="">Select Blood Group</option>
                      <option value="A+">A+</option>
                      <option value="A-">A-</option>
@@ -900,11 +505,11 @@
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Contact Number *</label>
-                  <input type="tel" class="form-control" id="editContact" placeholder="+92-300-1234567" required>
+                  <input type="tel" class="form-control" name="contact" id="editContact" placeholder="+92-300-1234567" required>
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Email Address</label>
-                  <input type="email" class="form-control" id="editEmail" placeholder="student@bbsutsd.edu.pk">
+                  <input type="email" class="form-control" name="email" id="editEmail" placeholder="student@bbsutsd.edu.pk">
                </div>
             </div>
          </div>
@@ -917,7 +522,7 @@
             <div class="row">
             <div class="col-12 mb-3">
             <label class="form-label">Select Background *</label>
-            <select class="form-control" id="background" required>
+            <select class="form-control" name="background" id="editBackground" required>
             <option value="">Select Background</option>
             <option value="fsc_free_medical">FSC- Pre Medical </option>
             <option value="fsc_free_engineering">FSC- Pre Engineering </option>
@@ -928,110 +533,62 @@
                <!-- Program Dropdown -->
                <div class="col-12 mb-3">
                   <label class="form-label">Select Program *</label>
-                  <select class="form-control" id="editProgram" required>
+                  <select class="form-control" name="program" id="editProgram" required>
                      <option value="">Select Program</option>
-                     <option value="Bachelor">Bachelor Programs (4 years)</option>
-                     <option value="Master">Master Programs</option>
-                     <option value="DAE">DAE Programs (3 years)</option>
-                     <option value="Short">Short Technical/Skill Courses (6 months)</option>
+                     @foreach($programs as $program)
+                        <option value="{{ $program->id }}">{{ $program->program_title }}</option>
+                     @endforeach
                   </select>
                </div>
                <div class="col-12 mb-3">
-                  <label class="form-label">Intended Batch *</label>
-                  <select class="form-control" id="editBatch" required>
+                  <label class="form-label">Select Batch *</label>
+                  <select class="form-control" name="batch" id="editBatch" required>
                      <option value="">Select Batch</option>
-                     <option value="Bachelor">2025</option>
-                     <option value="Master">2026</option>
-                     <option value="DAE">2027</option>
-                     <option value="Short">2028</option>
+                     @foreach($batches as $batch)
+                        <option value="{{ $batch->id }}">{{ $batch->batch_name }} ({{ $batch->session_year }})</option>
+                     @endforeach
                   </select>
                </div>
                <!-- Department/Subject Dropdown -->
                <div class="col-12 mb-3">
-                  <label class="form-label">Intended Department/Subject *</label>
-                  <select class="form-control" id="editDepartment" required>
+                  <label class="form-label">Select Department/Subject *</label>
+                  <select class="form-control" name="department" id="editDepartment" required>
                      <option value="">Select Department/Subject</option>
-                     <!-- Bachelor Programs -->
-                     <optgroup label="Bachelor Programs (4 years)">
-                        <option value="Civil Engineering">Civil Engineering</option>
-                        <option value="Electrical Engineering">Electrical Engineering</option>
-                        <option value="Mechanical Engineering">Mechanical Engineering</option>
-                        <option value="Electronics">Electronics</option>
-                        <option value="Robotics & AI Engineering Technology">Robotics & AI Engineering Technology</option>
-                        <option value="B.Sc. in Computer Science">B.Sc. in Computer Science</option>
-                        <option value="Artificial Intelligence">Artificial Intelligence</option>
-                        <option value="English">English</option>
-                        <option value="Physics">Physics</option>
-                     </optgroup>
-                     <!-- Master Programs -->
-                     <optgroup label="Master Programs">
-                        <option value="MBA">MBA</option>
-                        <option value="M.Sc. Computer Science">M.Sc. Computer Science</option>
-                        <option value="M.Sc. Electrical Engineering">M.Sc. Electrical Engineering</option>
-                        <option value="M.A. English">M.A. English</option>
-                        <option value="M.Sc. Physics">M.Sc. Physics</option>
-                     </optgroup>
-                     <!-- DAE Programs -->
-                     <optgroup label="DAE Programs (3 years)">
-                        <option value="Civil">Civil</option>
-                        <option value="Electrical">Electrical</option>
-                        <option value="Mechanical">Mechanical</option>
-                        <option value="Electronics">Electronics</option>
-                        <option value="Petroleum">Petroleum</option>
-                        <option value="Computer IT">Computer IT</option>
-                        <option value="Refrigeration & AC">Refrigeration & AC</option>
-                        <option value="Auto Diesel Tech">Auto Diesel Tech</option>
-                     </optgroup>
-                     <!-- Short Technical Courses -->
-                     <optgroup label="Short Technical/Skill Courses (6 months)">
-                        <option value="Auto CAD">Auto CAD</option>
-                        <option value="Motor Cycle Mechanic">Motor Cycle Mechanic</option>
-                        <option value="Solar Technician">Solar Technician</option>
-                        <option value="Welding & Carpentry">Welding & Carpentry</option>
-                        <option value="Mobile Repair">Mobile Repair</option>
-                        <option value="Food Packaging">Food Packaging</option>
-                        <option value="Electrician">Electrician</option>
-                        <option value="Others">Others</option>
-                     </optgroup>
+                     <!-- Dynamic options will be loaded here -->
                   </select>
                </div>
                <div class="col-12 mb-3">
                   <label class="form-label">Student ID *</label>
-                  <input type="text" class="form-control" id="editStudentId" required>
+                  <input type="text" class="form-control" name="studentId" id="editStudentId" required>
                </div>
                <div class="col-9 mb-3">
                   <label class="form-label">Admission Date *</label>
-                  <input type="date" class="form-control" id="editAdmissionDate" required>
+                  <input type="date" class="form-control" name="admissionDate" id="editAdmissionDate" required>
                </div>
                <div class="col-3 my-auto pt-3">
                   <div class="form-check">
-                     <input class="form-check-input" type="checkbox" value="" id="lateAdmission">
-                     <label class="form-check-label" for="lateAdmission">
+                     <input class="form-check-input" type="checkbox" name="lateAdmission" value="1" id="editLateAdmission">
+                     <label class="form-check-label" for="editLateAdmission">
                            Late Admission
                      </label>
                   </div>
                </div>
-               <div class="col-12" id="dateInputContainer" style="display:none;">
+               <div class="col-12" id="editDateInputContainer" style="display:none;">
                   <label class="form-label">Class Start Date *</label>
-                  <input type="date" class="form-control start-date" id="admissionDate" required>
+                  <input type="date" class="form-control start-date" name="classStartDate" id="editClassStartDate" required>
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">Semester</label>
-                  <select class="form-control" id="editSemester">
+                  <select class="form-control" name="semester" id="editSemester">
                      <option value="">Select Semester</option>
-                     <option value="1">1</option>
-                     <option value="2">2</option>
-                     <option value="3">3</option>
-                     <option value="4">4</option>
-                     <option value="5">5</option>
-                     <option value="6">6</option>
-                     <option value="7">7</option>
-                     <option value="8">8</option>
+                     @foreach($semesters as $semester)
+                        <option value="{{ $semester->id }}">{{ $semester->semester_name }}</option>
+                     @endforeach
                   </select>
                </div>
                <div class="col-6 mb-3">
                   <label class="form-label">Status</label>
-                  <select class="form-control" id="editStatus">
+                  <select class="form-control" name="status" id="editStatus">
                      <option value="Active">Active</option>
                      <option value="On Leave">On Leave</option>
                      <option value="Graduated">Graduated</option>
@@ -1044,14 +601,17 @@
          <div class="d-flex justify-content-between mt-4">
             <button type="button" class="btn btn-success" id="editPrevBtn" onclick="changeEditStep(-1)" style="display: none;">Previous</button>
             <button type="button" class="btn btn-primary" id="editNextBtn" onclick="changeEditStep(1)">Next</button>
-            <button type="submit" class="btn btn-primary" id="editSubmitBtn" style="display: none;">Save Changes</button>
+            <button type="submit" class="btn btn-primary" id="editSubmitBtn" style="display: none;" onclick="submitEditForm()">Save Changes</button>
          </div>
       </form>
    </div>
 </div>
 <!-- End Edit Student Off-canvas -->
 @endsection
-<!-- Include SweetAlert2 -->
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
    let currentStep = 1;
@@ -1101,9 +661,13 @@
        document.querySelector(`#editStudentOffcanvas [data-step="${currentEditStep}"]`).classList.add('active');
 
        // Update navigation buttons
-       document.getElementById('editPrevBtn').style.display = currentEditStep === 1 ? 'none' : 'block';
-       document.getElementById('editNextBtn').style.display = currentEditStep === totalSteps ? 'none' : 'block';
-       document.getElementById('editSubmitBtn').style.display = currentEditStep === totalSteps ? 'block' : 'none';
+       const editPrevBtn = document.getElementById('editPrevBtn');
+       const editNextBtn = document.getElementById('editNextBtn');
+       const editSubmitBtn = document.getElementById('editSubmitBtn');
+       
+       editPrevBtn.style.display = currentEditStep === 1 ? 'none' : 'block';
+       editNextBtn.style.display = currentEditStep === totalSteps ? 'none' : 'block';
+       editSubmitBtn.style.display = currentEditStep === totalSteps ? 'block' : 'none';
 
        // Mark completed steps
        for (let i = 1; i < currentEditStep; i++) {
@@ -1111,7 +675,7 @@
        }
    }
 
-   // Function to handle edit teacher
+   // Function to handle edit student
    function editStudent(studentId) {
        // Reset edit form to step 1
        currentEditStep = 1;
@@ -1125,36 +689,60 @@
        document.getElementById('editNextBtn').style.display = 'block';
        document.getElementById('editSubmitBtn').style.display = 'none';
 
+       // Fetch student data
+       fetch(`/students/${studentId}/edit`, {
+           method: 'GET',
+           headers: {
+               'Accept': 'application/json',
+               'X-Requested-With': 'XMLHttpRequest'
+           }
+       })
+       .then(response => response.json())
+       .then(data => {
+           if (data.success) {
+               const student = data.student;
+               
+               // Populate personal info
+               document.getElementById('studentIdEdit').value = studentId;
+               document.getElementById('editFullName').value = student.user.name || '';
+               document.getElementById('editFatherName').value = student.user.father_name || '';
+               document.getElementById('editCnic').value = student.user.cnic || '';
+               document.getElementById('editDob').value = student.user.date_of_birth || '';
+               document.getElementById('editGender').value = student.user.gender || '';
+               document.getElementById('editBloodGroup').value = student.user.blood_group || '';
+               document.getElementById('editContact').value = student.user.phone_number || '';
+               document.getElementById('editEmail').value = student.user.email || '';
+               
+               // Show current profile picture if exists
+               if (student.user.profile_picture) {
+                   const profileContainer = document.getElementById('editProfilePicture').parentElement;
+                   let existingImg = profileContainer.querySelector('.current-profile-img');
+                   if (existingImg) existingImg.remove();
+                   
+                   const imgDiv = document.createElement('div');
+                   imgDiv.className = 'current-profile-img mt-2';
+                   imgDiv.innerHTML = `<small class="text-muted">Current Picture:</small><br><img src="../${student.user.profile_picture}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;" alt="Current Profile">`;
+                   profileContainer.appendChild(imgDiv);
+               }
+               
+               // Populate enrollment info
+               document.getElementById('editProgram').value = student.program_id || '';
+               document.getElementById('editBatch').value = student.batch_id || '';
+               document.getElementById('editDepartment').value = student.department_id || '';
+               document.getElementById('editStudentId').value = student.student_id || '';
+               document.getElementById('editAdmissionDate').value = student.admission_date || '';
+               document.getElementById('editSemester').value = student.semester_id || '';
+               document.getElementById('editStatus').value = student.status || '';
+           }
+       })
+       .catch(error => {
+           console.error('Error fetching student data:', error);
+           Swal.fire('Error', 'Failed to load student data', 'error');
+       });
+
        // Show edit offcanvas
        var offcanvas = new bootstrap.Offcanvas(document.getElementById('editStudentOffcanvas'));
        offcanvas.show();
-
-       // Populate form fields based on studentId
-       if(studentId === 1) {
-           document.getElementById('editFullName').value = 'Dr. Muhammad Ahmed Khan';
-           document.getElementById('editEmail').value = 'ahmed.khan@bbsutsd.edu.pk';
-           document.getElementById('editContact').value = '+92-300-1234567';
-           document.getElementById('editCnic').value = '42101-1234567-1';
-           document.getElementById('editFacultyId').value = 'BBSU-CS-001';
-           document.getElementById('editDepartment').value = 'Computer Science';
-           document.getElementById('editPosition').value = 'Professor';
-       } else if(studentId === 2) {
-           document.getElementById('editFullName').value = 'Prof. Fatima Ali Shah';
-           document.getElementById('editEmail').value = 'fatima.shah@bbsutsd.edu.pk';
-           document.getElementById('editContact').value = '+92-301-2345678';
-           document.getElementById('editCnic').value = '42101-7654321-2';
-           document.getElementById('editFacultyId').value = 'BBSU-EE-002';
-           document.getElementById('editDepartment').value = 'Electrical Engineering';
-           document.getElementById('editPosition').value = 'Associate Professor';
-       } else if(studentId === 3) {
-           document.getElementById('editFullName').value = 'Dr. Hassan Ali Memon';
-           document.getElementById('editEmail').value = 'hassan.memon@bbsutsd.edu.pk';
-           document.getElementById('editContact').value = '+92-302-3456789';
-           document.getElementById('editCnic').value = '42101-9876543-3';
-           document.getElementById('editFacultyId').value = 'BBSU-ME-003';
-           document.getElementById('editDepartment').value = 'Mechanical Engineering';
-           document.getElementById('editPosition').value = 'Assistant Professor';
-       }
    }
 
    // Function to handle delete student with SweetAlert
@@ -1170,17 +758,42 @@
            cancelButtonText: 'Cancel'
        }).then((result) => {
            if (result.isConfirmed) {
-               // Here you would typically make an AJAX call to delete the teacher
-               // For demo purposes, we'll just show success message
-               Swal.fire({
-                   title: 'Deleted!',
-                   text: `${studentName} has been deleted successfully.`,
-                   icon: 'success',
-                   timer: 2000,
-                   showConfirmButton: false
-               }).then(() => {
-                   // Reload page or remove row from table
-                   location.reload();
+               // Make AJAX call to delete the student
+               fetch(`/students/${studentId}`, {
+                   method: 'DELETE',
+                   headers: {
+                       'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                       'Content-Type': 'application/json',
+                       'X-Requested-With': 'XMLHttpRequest'
+                   }
+               })
+               .then(response => response.json())
+               .then(data => {
+                   if (data.success) {
+                       Swal.fire({
+                           title: 'Deleted!',
+                           text: data.message,
+                           icon: 'success',
+                           timer: 2000,
+                           showConfirmButton: false
+                       }).then(() => {
+                           location.reload();
+                       });
+                   } else {
+                       Swal.fire({
+                           title: 'Error!',
+                           text: data.message,
+                           icon: 'error'
+                       });
+                   }
+               })
+               .catch(error => {
+                   console.error('Error:', error);
+                   Swal.fire({
+                       title: 'Error!',
+                       text: 'An error occurred while deleting the student.',
+                       icon: 'error'
+                   });
                });
            }
        });
@@ -1190,40 +803,138 @@
    document.getElementById('addStudentForm').addEventListener('submit', function(e) {
        e.preventDefault();
 
-       // Here you would typically send data to server
-       // For demo purposes, we'll just show success message
-       Swal.fire({
-           title: 'Success!',
-           text: 'Faculty member has been added successfully.',
-           icon: 'success',
-           timer: 2000,
-           showConfirmButton: false
-       }).then(() => {
-           // Close offcanvas and reload page
-           var offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('addStudentOffcanvas'));
-           offcanvas.hide();
-           location.reload();
+       // Create FormData object to handle file upload
+       const formData = new FormData();
+       
+       // Add all form fields to FormData
+       formData.append('fullName', document.getElementById('fullName').value);
+       formData.append('fatherName', document.getElementById('fatherName').value);
+       formData.append('cnic', document.getElementById('cnic').value);
+       formData.append('dob', document.getElementById('dob').value);
+       formData.append('gender', document.getElementById('gender').value);
+       formData.append('bloodGroup', document.getElementById('bloodGroup').value);
+       formData.append('contact', document.getElementById('contact').value);
+       formData.append('email', document.getElementById('email').value);
+       formData.append('background', document.getElementById('background').value);
+       formData.append('program', document.getElementById('program').value);
+       formData.append('batch', document.getElementById('batch').value);
+       formData.append('department', document.getElementById('department').value);
+       formData.append('studentId', document.getElementById('studentId').value);
+       formData.append('admissionDate', document.getElementById('admissionDate').value);
+       formData.append('semester', document.getElementById('semester').value);
+       formData.append('status', document.getElementById('status').value);
+       
+       // Add profile picture if selected
+       const profilePicture = document.getElementById('profilePicture').files[0];
+       if (profilePicture) {
+           formData.append('profilePicture', profilePicture);
+       }
+       
+       // Add late admission checkbox
+       if (document.getElementById('flexCheckDefault').checked) {
+           formData.append('flexCheckDefault', '1');
+       }
+       
+       // Add CSRF token
+       formData.append('_token', document.querySelector('meta[name="csrf-token"]').getAttribute('content'));
+
+       // Send AJAX request
+       fetch('/students/store', {
+           method: 'POST',
+           body: formData,
+           headers: {
+               'X-Requested-With': 'XMLHttpRequest'
+           }
+       })
+       .then(response => response.json())
+       .then(data => {
+           if (data.success) {
+               Swal.fire({
+                   title: 'Success!',
+                   text: data.message,
+                   icon: 'success',
+                   timer: 2000,
+                   showConfirmButton: false
+               }).then(() => {
+                   // Close offcanvas and reload page
+                   var offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('addStudentOffcanvas'));
+                   offcanvas.hide();
+                   location.reload();
+               });
+           } else {
+               Swal.fire({
+                   title: 'Error!',
+                   text: data.message,
+                   icon: 'error'
+               });
+           }
+       })
+       .catch(error => {
+           console.error('Error:', error);
+           Swal.fire({
+               title: 'Error!',
+               text: 'An error occurred while adding the student.',
+               icon: 'error'
+           });
        });
    });
 
-   // Handle edit form submission
-   document.getElementById('editStudentForm').addEventListener('submit', function(e) {
-       e.preventDefault();
-
-       // Here you would typically send data to server
-       // For demo purposes, we'll just show success message
-       Swal.fire({
-           title: 'Updated!',
-           text: 'Faculty member has been updated successfully.',
-           icon: 'success',
-           timer: 2000,
-           showConfirmButton: false
-       }).then(() => {
-           // Close offcanvas and reload page
-           var offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('editStudentOffcanvas'));
-           offcanvas.hide();
-           location.reload();
+   // Function to submit edit form
+   function submitEditForm() {
+       const studentId = document.getElementById('studentIdEdit').value;
+       const form = document.getElementById('editStudentForm');
+       const formData = new FormData(form);
+       formData.append('_method', 'PUT');
+       
+       fetch(`/students/${studentId}`, {
+           method: 'POST',
+           body: formData,
+           headers: {
+               'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+               'X-Requested-With': 'XMLHttpRequest'
+           }
+       })
+       .then(response => response.json())
+       .then(data => {
+           if (data.success) {
+               Swal.fire({
+                   title: 'Updated!',
+                   text: data.message,
+                   icon: 'success',
+                   timer: 2000,
+                   showConfirmButton: false
+               }).then(() => {
+                   var offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('editStudentOffcanvas'));
+                   offcanvas.hide();
+                   location.reload();
+               });
+           } else {
+               Swal.fire({
+                   title: 'Error!',
+                   text: data.message,
+                   icon: 'error'
+               });
+           }
+       })
+       .catch(error => {
+           console.error('Error:', error);
+           Swal.fire({
+               title: 'Error!',
+               text: 'An error occurred while updating the student.',
+               icon: 'error'
+           });
        });
+   }
+
+   // Handle edit form submission - wrapped in DOMContentLoaded
+   document.addEventListener('DOMContentLoaded', function() {
+       const editForm = document.getElementById('editStudentForm');
+       if (editForm) {
+           editForm.addEventListener('submit', function(e) {
+               e.preventDefault();
+               submitEditForm();
+           });
+       }
    });
 
    // Reset forms when offcanvas is hidden
@@ -1276,8 +987,8 @@
 
 <script>
    // Toggle Student Filters
-   document.getElementById("toggleStudentFilters").addEventListener("click", function() {
-      const card = document.getElementById("studentFilterCard");
+   document.getElementById("toggleFilters").addEventListener("click", function() {
+      const card = document.getElementById("filterCard");
       card.style.display = card.style.display === "none" ? "block" : "none";
    });
 </script>
@@ -1303,9 +1014,77 @@
 
 </script>
 
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+   // Load departments dynamically on page load
+   $(document).ready(function() {
+       console.log('Loading departments...');
+       loadDepartments();
+   });
 
+   function loadDepartments() {
+       $.ajax({
+           url: '/get-departments-by-program',
+           method: 'GET',
+           success: function(data) {
+               console.log('Departments loaded:', data);
+               const departmentSelect = $('#department');
+               const editDepartmentSelect = $('#editDepartment');
+               
+               // Clear existing options except first one
+               departmentSelect.find('option:not(:first)').remove();
+               if (editDepartmentSelect.length) {
+                   editDepartmentSelect.find('option:not(:first)').remove();
+               }
+               
+               // Add grouped options
+               Object.keys(data).forEach(function(groupName) {
+                   if (data[groupName].length > 0) {
+                       const optgroup = $('<optgroup>').attr('label', groupName);
+                       
+                       data[groupName].forEach(function(department) {
+                           optgroup.append($('<option>').val(department.id).text(department.department_name));
+                       });
+                       
+                       departmentSelect.append(optgroup);
+                       
+                       if (editDepartmentSelect.length) {
+                           const editOptgroup = $('<optgroup>').attr('label', groupName);
+                           data[groupName].forEach(function(department) {
+                               editOptgroup.append($('<option>').val(department.id).text(department.department_name));
+                           });
+                           editDepartmentSelect.append(editOptgroup);
+                       }
+                   }
+               });
+           },
+           error: function(xhr, status, error) {
+               console.error('Failed to load departments:', error);
+               console.error('Response:', xhr.responseText);
+           }
+       });
+   }
 
+   // Initialize Select2 when edit offcanvas is shown
+   $('#editStudentOffcanvas').on('shown.bs.offcanvas', function () {
+       $('.select2').select2({
+           dropdownParent: $('#editStudentOffcanvas'),
+           width: '100%'
+       });
+   });
 
+   // Initialize Select2 when add offcanvas is shown
+   $('#addStudentOffcanvas').on('shown.bs.offcanvas', function () {
+       $('.select2').select2({
+           dropdownParent: $('#addStudentOffcanvas'),
+           width: '100%'
+       });
+   });
 
-
-
+   // Initialize Select2 for filters
+   $(document).ready(function() {
+       $('.select2').select2({
+           width: '100%'
+       });
+   });
+</script>

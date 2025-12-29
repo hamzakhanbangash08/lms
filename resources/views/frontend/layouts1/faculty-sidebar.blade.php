@@ -3,7 +3,7 @@
         <ul class="metismenu mt-2" id="menu">
             <li class="menu-title">Main Menu</li>
             <li class='a-background'>
-                <a href="index.php" class="a-active" aria-expanded="false">
+                <a href="{{route('faculty-dashboard')}}" class="a-active" aria-expanded="false">
                     <div class="menu-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" fill="#90959F">
@@ -15,7 +15,7 @@
             </li>
             <!-- Lectures -->
             <li class="a-background">
-                <a href="lecture.php" class="a-active" aria-expanded="false">
+                <a href="{{route('faculty-lecture')}}" class="a-active" aria-expanded="false">
                     <div class="menu-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h10v2H4v-2z" fill="#90959F" />
@@ -26,7 +26,7 @@
             </li>
             <!-- Assignments -->
             <li class="a-background">
-                <a href="assignments.php" class="a-active" aria-expanded="false">
+                <a href="{{route('faculty-assignments')}}" class="a-active" aria-expanded="false">
                     <div class="menu-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path

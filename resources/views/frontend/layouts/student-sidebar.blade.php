@@ -3,7 +3,7 @@
         <ul class="metismenu mt-2" id="menu">
             <li class="menu-title">Main Menu</li>
             <li class='a-background'>
-                <a href="index.php" class="a-active" href="javascript:void(0);" aria-expanded="false">
+                <a href="{{ route('student.show') }}" class="a-active" href="javascript:void(0);" aria-expanded="false">
                     <div class="menu-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -19,7 +19,7 @@
 
             <!-- Lecture-->
             <li class="sadebar-nested-li a-background">
-                <a class="a-active" href="lecture.php">
+                <a class="a-active" href="{{ route('lecture.show') }}">
                     <div class="menu-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -33,7 +33,7 @@
 
             <!-- Assignment -->
             <li class="sadebar-nested-li a-background">
-                <a class="a-active" href="assignments.php">
+                <a class="a-active" href="{{ route('assignment.show') }}">
                     <div class="menu-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0
@@ -53,7 +53,7 @@
 
             <!-- Result managment -->
             <li class="sadebar-nested-li a-background">
-                <a class="a-active" href="courses.php" aria-expanded="false">
+                <a class="a-active" href="{{ route('course.show') }}" aria-expanded="false">
                     <div class="menu-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -69,7 +69,7 @@
 
             <!-- Schedule -->
             <li class="sadebar-nested-li a-background">
-                <a class="a-active" href="schedule.php">
+                <a class="a-active" href="{{ route('schedule.show') }}">
                     <div class="menu-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2
@@ -85,7 +85,7 @@
 
             <!-- forum discussion -->
             <li class="sadebar-nested-li a-background">
-                <a href="https://fisdemoprojects.com/lms/xhtml/students/students-forum.php" class="a-active">
+                <a href="{{ route('discussion.show') }}" class="a-active">
                     <div class="menu-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <!-- Chat bubble icon -->
@@ -102,7 +102,7 @@
 
             <!-- My attendance -->
             <li class="sadebar-nested-li a-background">
-                <a class="a-active" href="my-attendance.php" aria-expanded="false">
+                <a class="a-active" href="{{ route('attendence.show') }}" aria-expanded="false">
                     <div class="menu-icon">
                         <!-- Receipt / Voucher icon -->
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -116,7 +116,7 @@
             </li>
             <!-- Reports -->
             <li class="sadebar-nested-li a-background">
-                <a class="a-active" href="attendance-report.php">
+                <a class="a-active" href="{{ route('report.show') }}">
                     <div class="menu-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2
@@ -145,7 +145,7 @@
 
             <!-- Results -->
             <li class="sadebar-nested-li a-background">
-                <a class="a-active" href="result.php" aria-expanded="false">
+                <a class="a-active" href="{{ route('result.show') }}" aria-expanded="false">
                     <div class="menu-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -158,7 +158,7 @@
             </li>
             <!-- Announcements -->
             <li class="sadebar-nested-li a-background">
-                <a class="a-active" href="notifications-and-Announcements.php" aria-expanded="false">
+                <a class="a-active" href="{{ route('announcement.show') }}" aria-expanded="false">
                     <div class="menu-icon">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M4 4H20V6H4V4ZM4 10H16V12H4V10ZM4 16H12V18H4V16Z" fill="#90959F" />

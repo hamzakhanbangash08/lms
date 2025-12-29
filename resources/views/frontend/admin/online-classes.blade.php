@@ -30,66 +30,61 @@
                   <!-- program -->
                   <div class="col-md-4">
                      <label class="form-label small mb-1"><i class="fas fa-graduation-cap me-1"></i> Program</label>
-                     <select class="form-select form-select-sm select2">
-                        <option value="">All Program</option>
-                        <option> BS</option>
-                        <option>MS</option>
-                        <option>PHD</option>
+                     <select id="programFilter" class="form-select form-select-sm">
+                        <option value="">All Programs</option>
+                        @foreach($programs as $program)
+                           <option value="{{ $program->program_title }}">{{ $program->program_title }}</option>
+                        @endforeach
                      </select>
                   </div>
                   <!-- Department Filter -->
                   <div class="col-md-4">
                      <label class="form-label small mb-1"><i class="fas fa-building me-1"></i> Department</label>
-                     <select class="form-select form-select-sm select2">
+                     <select id="departmentFilter" class="form-select form-select-sm">
                         <option value="">All Departments</option>
-                        <option>Computer Science</option>
-                        <option>Software Engineering</option>
-                        <option>Information Technology</option>
+                        @foreach($departments as $department)
+                           <option value="{{ $department->department_name }}">{{ $department->department_name }}</option>
+                        @endforeach
                      </select>
                   </div>
                   <!-- batch -->
                   <div class="col-md-4">
                      <label class="form-label small mb-1"><i class="fas fa-graduation-cap  me-1"></i> Batch</label>
-                     <select class="form-select form-select-sm select2">
-                        <option value="">All Batch</option>
-                        <option>2021–2025</option>
-                        <option>2024–2026</option>
-                        <option> 2023–2027</option>
+                     <select id="batchFilter" class="form-select form-select-sm">
+                        <option value="">All Batches</option>
+                        @foreach($batches as $batch)
+                           <option value="{{ $batch->batch_name }}">{{ $batch->batch_name }} ({{ $batch->session_year }})</option>
+                        @endforeach
                      </select>
                   </div>
                   <!-- Semester Filter -->
                   <div class="col-md-4">
                      <label class="form-label small mb-1"><i class="fas fa-calendar-alt me-1"></i> Semester</label>
-                     <select class="form-select form-select-sm select2">
+                     <select id="semesterFilter" class="form-select form-select-sm">
                         <option value="">All Semesters</option>
-                        <option>1st Semester</option>
-                        <option>2nd Semester</option>
-                        <option>3rd Semester</option>
-                        <option>4th Semester</option>
-                        <option>5th Semester</option>
-                        <option>6th Semester</option>
-                        <option>7th Semester</option>
-                        <option>8th Semester</option>
+                        @foreach($semesters as $semester)
+                           <option value="{{ $semester->semester_name }}">{{ $semester->semester_name }}</option>
+                        @endforeach
                      </select>
                   </div>
                   <!-- Course Filter -->
                   <div class="col-md-4">
                      <label class="form-label small mb-1"><i class="fas fa-book me-1"></i> Course</label>
-                     <select class="form-select form-select-sm select2">
+                     <select id="courseFilter" class="form-select form-select-sm">
                         <option value="">All Courses</option>
-                        <option>Web Development</option>
-                        <option>Database Systems</option>
-                        <option>AI & ML</option>
-                        <option>Cyber Security</option>
+                        @foreach($courses as $course)
+                           <option value="{{ $course->course_name }}">{{ $course->course_name }}</option>
+                        @endforeach
                      </select>
                   </div>
                   <!-- Status Filter -->
                   <div class="col-md-4">
                      <label class="form-label small mb-1"><i class="fas fa-tasks me-1"></i> Status</label>
-                     <select class="form-select form-select-sm select2">
+                     <select id="statusFilter" class="form-select form-select-sm">
                         <option value="">All Status</option>
-                        <option>Active</option>
-                        <option>In active</option>
+                        <option value="Active">Active</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Inactive">Inactive</option>
                      </select>
                   </div>
                </div>
@@ -123,40 +118,38 @@
                            <th>Action</th>
                         </tr>
                      </thead>
-                     <tbody>
+                     <tbody id="onlineClassTableBody">
+                        @foreach($onlineClasses as $onlineClass)
                         <tr>
                            <td>
                               <div class="form-check custom-checkbox">
-                                 <input type="checkbox" class="form-check-input" id="customCheckBox2" required="">
-                                 <label class="form-check-label" for="customCheckBox2"></label>
+                                 <input type="checkbox" class="form-check-input" id="customCheckBox{{ $onlineClass->id }}" required="">
+                                 <label class="form-check-label" for="customCheckBox{{ $onlineClass->id }}"></label>
                               </div>
                            </td>
-                           <td>Computer Science</td>
-                           <td>BS</td>
-                           <td>2021–2025</td>
-                           <td>1</td>
+                           <td>{{ $onlineClass->department->department_name ?? 'N/A' }}</td>
+                           <td>{{ $onlineClass->program->program_title ?? 'N/A' }}</td>
+                           <td>{{ $onlineClass->batch->batch_name ?? 'N/A' }} ({{ $onlineClass->batch->session_year ?? '' }})</td>
+                           <td>{{ $onlineClass->semester->semester_name ?? 'N/A' }}</td>
                            <td>
                               <div class="products">
                                  <div class="d-flex align-items-center justify-content-center me-3">
                                     <div>
-                                       <h6>Programming Fundamentals</h6>
-                                       <span class="text-primary">INV-3456</span>
+                                       <h6>{{ $onlineClass->course->course_name ?? 'N/A' }}</h6>
+                                       <span class="text-primary">{{ $onlineClass->course_code ?? 'N/A' }}</span>
                                     </div>
                                  </div>
                               </div>
                            </td>
-                           <!-- Added description cell -->
                            <td>
-                              <span class="text-muted">Introduction to basic programming concepts and problem-solving techniques</span>
+                              <span class="text-muted">{{ $onlineClass->description ?? 'No description' }}</span>
                            </td>
-                           <td>Monday, Aug 19 2025</td>
-                           <!-- Day + Date -->
-                           <td>10:00 AM</td>
-                           <!-- Time -->
-                           <td>Zoom</td>
+                           <td>{{ $onlineClass->day_date ? \Carbon\Carbon::parse($onlineClass->day_date)->format('l, M d Y') : 'N/A' }}</td>
+                           <td>{{ $onlineClass->time ? \Carbon\Carbon::parse($onlineClass->time)->format('g:i A') : 'N/A' }}</td>
+                           <td>{{ $onlineClass->meeting_type ?? 'N/A' }}</td>
                            <td>
-                              <span class="badge badge-primary light border-0">
-                              Active <i class="fa fa-check-circle me-1"></i>
+                              <span class="badge badge-{{ $onlineClass->status == 'Active' ? 'primary' : ($onlineClass->status == 'Pending' ? 'warning' : 'secondary') }} light border-0">
+                              {{ $onlineClass->status }} <i class="fa fa-check-circle me-1"></i>
                               </span>
                            </td>
                            <td>
@@ -169,14 +162,14 @@
                                     </svg>
                                  </div>
                                  <div class="dropdown-menu dropdown-menu-right">
-                                    <a class="dropdown-item" href="javascript:void(0);" type="button" data-bs-toggle="offcanvas" data-bs-target="#editOnlineClass-offcanvas" aria-controls="editOnlineClass-offcanvas">Edit</a>
-                                    <!-- Added share link option -->
+                                    <a class="dropdown-item" href="javascript:void(0);" onclick="editOnlineClass({{ $onlineClass->id }})">Edit</a>
                                     <a class="dropdown-item" href="javascript:void(0);" onclick="shareClassLink(this)">Share Link</a>
-                                    <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                                    <a class="dropdown-item" href="javascript:void(0);" onclick="deleteOnlineClass({{ $onlineClass->id }})">Delete</a>
                                  </div>
                               </div>
                            </td>
                         </tr>
+                        @endforeach
                      </tbody>
                   </table>
                </div>
@@ -193,104 +186,109 @@
    </div>
    <div class="offcanvas-body">
       <div class="container-fluid">
-         <form>
+         <form action="{{ route('online-classes.store') }}" method="POST" id="addOnlineClassForm">            @csrf
             <div class="row">
                <!-- Program -->
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Program <span class="text-danger">*</span></label>
-                  <select class="default-select form-control" id="department">
+                  <select class="form-control" name="program_id" id="program">
                      <option value="">Please select</option>
-                     <option>BS</option>
-                     <option>MS</option>
-                     <option>PHD</option>
+                     @foreach($programs as $program)
+                        <option value="{{ $program->id }}">{{ $program->program_title }}</option>
+                     @endforeach
                   </select>
                </div>
                <!-- Department -->
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Department <span class="text-danger">*</span></label>
-                  <select class="default-select form-control" id="department">
+                  <select class="form-control" name="department_id" id="department">
                      <option value="">Please select</option>
-                     <option>Computer Science</option>
-                     <option>Software Engineering</option>
-                     <option>Urdu</option>
-                     <option>English</option>
-                     <option>Math</option>
-                     <option>BBA</option>
+                     @foreach($departments as $department)
+                        <option value="{{ $department->id }}">{{ $department->department_name }}</option>
+                     @endforeach
                   </select>
                </div>
                <!-- Semester -->
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Semester <span class="text-danger">*</span></label>
-                  <select class="default-select form-control" id="semester">
+                  <select class="form-control" name="semester_id" id="semester">
                      <option value="">Please select</option>
-                     <option value="1">1</option>
-                     <option value="2">2</option>
-                     <option value="3">3</option>
-                     <option value="4">4</option>
-                     <option value="5">5</option>
-                     <option value="6">6</option>
-                     <option value="7">7</option>
-                     <option value="8">8</option>
+                     @foreach($semesters as $semester)
+                        <option value="{{ $semester->id }}">{{ $semester->semester_name }}</option>
+                     @endforeach
                   </select>
                </div>
                <!-- BATCH -->
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Batch <span class="text-danger">*</span></label>
-                  <select class="default-select form-control" id="department">
+                  <select class="form-control" name="batch_id" id="batch">
                      <option value="">Please select</option>
-                     <option> 2021–2025</option>
-                     <option> 2024–2026</option>
-                     <option>2023–2027</option>
+                     @foreach($batches as $batch)
+                        <option value="{{ $batch->id }}">{{ $batch->batch_name }} ({{ $batch->session_year }})</option>
+                     @endforeach
                   </select>
                </div>
                <!-- Course Name -->
                <div class="col-xl-6 mb-3">
                   <label for="courseName" class="form-label">Course Name <span class="text-danger">*</span></label>
-                  <select class="default-select form-control" id="courseName" required>
-                     <option value="" selected disabled>Select course name</option>
-                     <option value="basic-diabetes-care">Basic Diabetes Care</option>
-                     <option value="advanced-diabetes-management">Advanced Diabetes Management</option>
-                     <option value="nutrition-and-lifestyle">Nutrition and Lifestyle</option>
-                     <option value="insulin-therapy">Insulin Therapy</option>
-                     <option value="diabetes-education">Diabetes Education</option>
+                  <select class="form-control" name="course_id" id="courseName" required>
+                     <option value="">Please select</option>
+                     @foreach($courses as $course)
+                        <option value="{{ $course->id }}">{{ $course->course_name }}</option>
+                     @endforeach
                   </select>
                </div>
                <!-- Course Code -->
                <div class="col-xl-6 mb-3">
                   <label for="courseCode" class="form-label">Course Code</label>
-                  <input type="text" class="form-control" id="courseCode" placeholder="e.g. INV-3456">
+                  <input type="text" class="form-control" name="course_code" id="courseCode" placeholder="e.g. INV-3456" readonly>
                </div>
                <!-- Added Description field -->
                <div class="col-xl-12 mb-3">
                   <label for="description" class="form-label">Description</label>
-                  <textarea class="form-control" id="description" rows="3" placeholder="Enter class description..."></textarea>
+                  <textarea class="form-control" name="description" id="description" rows="3" placeholder="Enter class description..."></textarea>
                </div>
                <!-- Day & Date -->
                <div class="col-xl-6 mb-3">
                   <label for="classDate" class="form-label">Day & Date <span class="text-danger">*</span></label>
-                  <input type="date" class="form-control" id="classDate">
+                  <input type="date" class="form-control" name="day_date" id="classDate" required>
                </div>
                <!-- Time -->
                <div class="col-xl-6 mb-3">
                   <label for="classTime" class="form-label">Time <span class="text-danger">*</span></label>
-                  <input type="time" class="form-control" id="classTime">
+                  <input type="time" class="form-control" name="time" id="classTime" required>
                </div>
                <!-- Meeting Type -->
                <div class="col-xl-6 mb-3">
                   <label for="classLink" class="form-label">Meeting Type</label>
-                  <select class="default-select form-control" id="classLink">
+                  <select class="form-control" name="meeting_type" id="classLink">
                      <option value="">Please select</option>
-                     <option>Zoom</option>
-                     <option>Google Meet</option>
+                     <option value="Zoom">Zoom</option>
+                     <option value="Google Meet">Google Meet</option>
                   </select>
                </div>
                <!-- Added Meeting Link field -->
                <div class="col-xl-6 mb-3">
                   <label for="meetingLink" class="form-label">Meeting Link</label>
-                  <input type="url" class="form-control" id="meetingLink" placeholder="https://zoom.us/j/123456789">
+                  <input type="url" class="form-control" name="meeting_link" id="meetingLink" placeholder="https://zoom.us/j/123456789">
                </div>
                <!-- Status -->
                <div class="col-xl-12 mb-3">
+                  <label class="form-label">Status</label>
+                  <select class="form-control" name="status" id="status">
+                     <option value="">Please select</option>
+                     <option value="Active">Active</option>
+                     <option value="Pending">Pending</option>
+                     <option value="Inactive">Inactive</option>
+                  </select>
+               </div>
+               <!-- Added Meeting Link field
+               <div class="col-xl-6 mb-3">
+                  <label for="meetingLink" class="form-label">Meeting Link</label>
+                  <input type="url" class="form-control" id="meetingLink" placeholder="https://zoom.us/j/123456789">
+               </div>
+                Status -->
+               <!-- <div class="col-xl-12 mb-3">
                   <label class="form-label">Status</label>
                   <select class="default-select form-control" id="status">
                      <option value="">Please select</option>
@@ -298,7 +296,7 @@
                      <option>Pending</option>
                      <option>Inactive</option>
                   </select>
-               </div>
+               </div> --> 
             </div>
             <div class="text-end">
                <button type="button" class="btn btn-secondary me-1" data-bs-dismiss="offcanvas">Cancel</button>
@@ -314,104 +312,101 @@
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
    </div>
    <div class="offcanvas-body">
-      <form id="editOnlineClassForm">
+      <form id="editOnlineClassForm" method="POST" action="{{ route('online-classes.store') }}">
+         @csrf
+         <input type="hidden" id="onlineClassIdEdit" name="online_class_id">
          <div class="row">
             <div class="col-xl-6 mb-3">
                <label class="form-label">Program <span class="text-danger">*</span></label>
-               <select class="default-select form-control" id="editDepartment">
-                  <option>BS</option>
-                  <option>MS</option>
-                  <option>PHD</option>
+               <select class="form-control" name="program_id" id="editProgram">
+                  <option value="">Please select</option>
+                  @foreach($programs as $program)
+                     <option value="{{ $program->id }}">{{ $program->program_title }}</option>
+                  @endforeach
                </select>
             </div>
             <!-- Department -->
             <div class="col-xl-6 mb-3">
                <label class="form-label">Department <span class="text-danger">*</span></label>
-               <select class="default-select form-control" id="editDepartment">
-                  <option>Computer Science</option>
-                  <option>Software Engineering</option>
-                  <option>Urdu</option>
-                  <option>English</option>
-                  <option>Math</option>
-                  <option>BBA</option>
+               <select class="form-control" name="department_id" id="editDepartment">
+                  <option value="">Please select</option>
+                  @foreach($departments as $department)
+                     <option value="{{ $department->id }}">{{ $department->department_name }}</option>
+                  @endforeach
                </select>
             </div>
-            <!-- Department -->
             <!-- Semester -->
             <div class="col-xl-6 mb-3">
                <label class="form-label">Semester <span class="text-danger">*</span></label>
-               <select class="default-select form-control" id="editSemester">
-                  <option value="1">1st Semester</option>
-                  <option value="2">2nd Semester</option>
-                  <option value="3">3rd Semester</option>
-                  <option value="4">4th Semester</option>
-                  <option value="5">5th Semester</option>
-                  <option value="6">6th Semester</option>
-                  <option value="7">7th Semester</option>
-                  <option value="8">8th Semester</option>
+               <select class="form-control" name="semester_id" id="editSemester">
+                  <option value="">Please select</option>
+                  @foreach($semesters as $semester)
+                     <option value="{{ $semester->id }}">{{ $semester->semester_name }}</option>
+                  @endforeach
                </select>
             </div>
             <!-- BATCH -->
             <div class="col-xl-6 mb-3">
                <label class="form-label">Batch <span class="text-danger">*</span></label>
-               <select class="default-select form-control" id="editDepartment">
-                  <option> 2021–2025</option>
-                  <option>2024–2026</option>
-                  <option>2023–2027</option>
+               <select class="form-control" name="batch_id" id="editBatch">
+                  <option value="">Please select</option>
+                  @foreach($batches as $batch)
+                     <option value="{{ $batch->id }}">{{ $batch->batch_name }} ({{ $batch->session_year }})</option>
+                  @endforeach
                </select>
             </div>
             <!-- Course Name -->
             <div class="col-xl-6 mb-3">
                <label for="editCourseName" class="form-label">Course Name <span class="text-danger">*</span></label>
-               <select class="default-select form-control" id="editCourseName" required>
-                  <option value="" selected disabled>Select course name</option>
-                  <option value="basic-diabetes-care">Basic Diabetes Care</option>
-                  <option value="advanced-diabetes-management">Advanced Diabetes Management</option>
-                  <option value="nutrition-and-lifestyle">Nutrition and Lifestyle</option>
-                  <option value="insulin-therapy">Insulin Therapy</option>
-                  <option value="diabetes-education">Diabetes Education</option>
+               <select class="form-control" name="course_id" id="editCourseName" required>
+                  <option value="">Please select</option>
+                  @foreach($courses as $course)
+                     <option value="{{ $course->id }}">{{ $course->course_name }}</option>
+                  @endforeach
                </select>
             </div>
             <!-- Course Code -->
             <div class="col-xl-6 mb-3">
                <label for="editCourseCode" class="form-label">Course Code</label>
-               <input type="text" class="form-control" id="editCourseCode">
+               <input type="text" class="form-control" name="course_code" id="editCourseCode" readonly>
             </div>
             <!-- Added Description field to edit form -->
             <div class="col-xl-12 mb-3">
                <label for="editDescription" class="form-label">Description</label>
-               <textarea class="form-control" id="editDescription" rows="3" placeholder="Enter class description..."></textarea>
+               <textarea class="form-control" name="description" id="editDescription" rows="3" placeholder="Enter class description..."></textarea>
             </div>
             <!-- Day & Date -->
             <div class="col-xl-6 mb-3">
                <label for="editClassDate" class="form-label">Day & Date <span class="text-danger">*</span></label>
-               <input type="date" class="form-control" id="editClassDate">
+               <input type="date" class="form-control" name="day_date" id="editClassDate">
             </div>
             <!-- Time -->
             <div class="col-xl-6 mb-3">
                <label for="editClassTime" class="form-label">Time <span class="text-danger">*</span></label>
-               <input type="time" class="form-control" id="editClassTime">
+               <input type="time" class="form-control" name="time" id="editClassTime">
             </div>
             <!-- Meeting Type -->
             <div class="col-xl-6 mb-3">
-               <label for="editLink" class="form-label">Meeting Type</label>
-               <select class="form-control" id="editLink">
-                  <option value="1">Zoom</option>
-                  <option value="2">Google Meet</option>
+               <label for="editMeetingType" class="form-label">Meeting Type</label>
+               <select class="form-control" name="meeting_type" id="editMeetingType">
+                  <option value="">Please select</option>
+                  <option value="Zoom">Zoom</option>
+                  <option value="Google Meet">Google Meet</option>
                </select>
             </div>
             <!-- Added Meeting Link field to edit form -->
             <div class="col-xl-6 mb-3">
                <label for="editMeetingLink" class="form-label">Meeting Link</label>
-               <input type="url" class="form-control" id="editMeetingLink" placeholder="https://zoom.us/j/123456789">
+               <input type="url" class="form-control" name="meeting_link" id="editMeetingLink" placeholder="https://zoom.us/j/123456789">
             </div>
             <!-- Status -->
             <div class="col-xl-12 mb-3">
                <label class="form-label">Status</label>
-               <select class="form-control" id="editStatus">
-                  <option>Active</option>
-                  <option>Pending</option>
-                  <option>Inactive</option>
+               <select class="form-control" name="status" id="editStatus">
+                  <option value="">Please select</option>
+                  <option value="Active">Active</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Inactive">Inactive</option>
                </select>
             </div>
          </div>
@@ -461,40 +456,282 @@
    </div>
 </div>
 @endsection
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-   // Filter functionality
-   document.getElementById('filterDepartment').addEventListener('change', filterTable);
-   document.getElementById('filterSemester').addEventListener('change', filterTable);
-   document.getElementById('filterStatus').addEventListener('change', filterTable);
+$(document).ready(function() {
+    // Toggle filters
+    $('#toggleFilters').click(function() {
+        $('#filterCard').toggle();
+    });
 
-   function filterTable() {
-       const departmentFilter = document.getElementById('filterDepartment').value.toLowerCase();
-       const semesterFilter = document.getElementById('filterSemester').value;
-       const statusFilter = document.getElementById('filterStatus').value.toLowerCase();
+    // Filter functionality
+    let searchTimeout;
+    $('#programFilter, #departmentFilter, #batchFilter, #semesterFilter, #courseFilter, #statusFilter').on('input change', function() {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(function() {
+            searchOnlineClasses();
+        }, 300);
+    });
 
-       const rows = document.querySelectorAll('#user-tbl tbody tr');
+    function searchOnlineClasses() {
+        const programFilter = $('#programFilter').val();
+        const departmentFilter = $('#departmentFilter').val();
+        const batchFilter = $('#batchFilter').val();
+        const semesterFilter = $('#semesterFilter').val();
+        const courseFilter = $('#courseFilter').val();
+        const statusFilter = $('#statusFilter').val();
+        
+        $.ajax({
+            url: '{{ route('online-classes.index') }}',
+            method: 'GET',
+            data: {
+                program: programFilter,
+                department: departmentFilter,
+                batch: batchFilter,
+                semester: semesterFilter,
+                course: courseFilter,
+                status: statusFilter
+            },
+            success: function(response) {
+                updateTable(response.onlineClasses);
+            },
+            error: function(xhr, status, error) {
+                console.error('Search failed:', error);
+            }
+        });
+    }
 
-       rows.forEach(row => {
-           const department = row.cells[1].textContent.toLowerCase();
-           const semester = row.cells[2].textContent;
-           const status = row.querySelector('.badge').textContent.toLowerCase();
+    function updateTable(onlineClasses) {
+        let tbody = $('#onlineClassTableBody');
+        tbody.empty();
+        
+        if (onlineClasses.length === 0) {
+            tbody.append('<tr><td colspan="12" class="text-center">No online classes found</td></tr>');
+            return;
+        }
+        
+        onlineClasses.forEach(function(onlineClass) {
+            const statusBadge = onlineClass.status === 'Active' ? 'primary' : (onlineClass.status === 'Pending' ? 'warning' : 'secondary');
+            const dayDate = onlineClass.day_date ? new Date(onlineClass.day_date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' }) : 'N/A';
+            const time = onlineClass.time ? new Date('1970-01-01T' + onlineClass.time + 'Z').toLocaleTimeString('en-US', { timeZone: 'UTC', hour12: true, hour: 'numeric', minute: '2-digit' }) : 'N/A';
+            
+            tbody.append(`
+                <tr>
+                    <td>
+                        <div class="form-check custom-checkbox">
+                            <input type="checkbox" class="form-check-input" id="customCheckBox${onlineClass.id}" required="">
+                            <label class="form-check-label" for="customCheckBox${onlineClass.id}"></label>
+                        </div>
+                    </td>
+                    <td>${onlineClass.department ? onlineClass.department.department_name : 'N/A'}</td>
+                    <td>${onlineClass.program ? onlineClass.program.program_title : 'N/A'}</td>
+                    <td>${onlineClass.batch ? onlineClass.batch.batch_name + ' (' + (onlineClass.batch.session_year || '') + ')' : 'N/A'}</td>
+                    <td>${onlineClass.semester ? onlineClass.semester.semester_name : 'N/A'}</td>
+                    <td>
+                        <div class="products">
+                            <div class="d-flex align-items-center justify-content-center me-3">
+                                <div>
+                                    <h6>${onlineClass.course ? onlineClass.course.course_name : 'N/A'}</h6>
+                                    <span class="text-primary">${onlineClass.course_code || 'N/A'}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="text-muted">${onlineClass.description || 'No description'}</span></td>
+                    <td>${dayDate}</td>
+                    <td>${time}</td>
+                    <td>${onlineClass.meeting_type || 'N/A'}</td>
+                    <td>
+                        <span class="badge badge-${statusBadge} light border-0">
+                            ${onlineClass.status} <i class="fa fa-check-circle me-1"></i>
+                        </span>
+                    </td>
+                    <td>
+                        <div class="dropdown">
+                            <div class="btn-link" data-bs-toggle="dropdown">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                </svg>
+                            </div>
+                            <div class="dropdown-menu dropdown-menu-right">
+                                <a class="dropdown-item" href="javascript:void(0);" onclick="editOnlineClass(${onlineClass.id})">Edit</a>
+                                <a class="dropdown-item" href="javascript:void(0);" onclick="shareClassLink(this)">Share Link</a>
+                                <a class="dropdown-item" href="javascript:void(0);" onclick="deleteOnlineClass(${onlineClass.id})">Delete</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            `);
+        });
+    }
 
-           const showRow =
-               (departmentFilter === '' || department.includes(departmentFilter)) &&
-               (semesterFilter === '' || semester === semesterFilter) &&
-               (statusFilter === '' || status.includes(statusFilter));
+    // Course name change event to auto-fill course code
+    $('#courseName').on('change', function() {
+        const courseId = $(this).val();
+        if (courseId) {
+            $.ajax({
+                url: `/get-course-code/${courseId}`,
+                method: 'GET',
+                success: function(response) {
+                    $('#courseCode').val(response.course_code);
+                },
+                error: function() {
+                    $('#courseCode').val('');
+                }
+            });
+        } else {
+            $('#courseCode').val('');
+        }
+    });
 
-           row.style.display = showRow ? '' : 'none';
-       });
-   }
+    // Form submission with SweetAlert
+    $('#addOnlineClassForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form data using serialize
+        const formData = $(this).serialize();
+        
+        $.ajax({
+            url: $(this).attr('action'),
+            method: 'POST',
+            data: formData,
+            success: function(response) {
+                if (response.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success!',
+                        text: response.message,
+                        timer: 2000,
+                        showConfirmButton: false
+                    }).then(() => {
+                        location.reload();
+                    });
+                }
+            },
+            error: function(xhr) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error!',
+                    text: 'Something went wrong. Please try again.',
+                });
+            }
+        });
+    });
+});
 
+function editOnlineClass(onlineClassId) {
+    fetch(`/online-classes/${onlineClassId}/edit`, {
+        method: 'GET',
+        headers: {
+            'Accept': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        const onlineClass = data.onlineClass;
+        document.getElementById('onlineClassIdEdit').value = onlineClassId;
+        document.getElementById('editProgram').value = onlineClass.program_id || '';
+        document.getElementById('editDepartment').value = onlineClass.department_id || '';
+        document.getElementById('editSemester').value = onlineClass.semester_id || '';
+        document.getElementById('editBatch').value = onlineClass.batch_id || '';
+        document.getElementById('editCourseName').value = onlineClass.course_id || '';
+        document.getElementById('editCourseCode').value = onlineClass.course_code || '';
+        document.getElementById('editDescription').value = onlineClass.description || '';
+        document.getElementById('editClassDate').value = onlineClass.day_date || '';
+        document.getElementById('editClassTime').value = onlineClass.time || '';
+        document.getElementById('editMeetingType').value = onlineClass.meeting_type || '';
+        document.getElementById('editMeetingLink').value = onlineClass.meeting_link || '';
+        document.getElementById('editStatus').value = onlineClass.status || '';
+    });
+
+    var offcanvas = new bootstrap.Offcanvas(document.getElementById('editOnlineClass-offcanvas'));
+    offcanvas.show();
+}
+
+// Handle edit form submission
+$('#editOnlineClassForm').on('submit', function(e) {
+    e.preventDefault();
+    
+    // Use serialize to get all form data
+    const formData = $(this).serialize();
+    
+    $.ajax({
+        url: '{{ route('online-classes.store') }}',
+        method: 'POST',
+        data: formData,
+        success: function(response) {
+            if (response.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Updated!',
+                    text: response.message,
+                    timer: 1500,
+                    showConfirmButton: false
+                }).then(() => {
+                    location.reload();
+                });
+            }
+        },
+        error: function(xhr) {
+            Swal.fire('Error', 'Update failed', 'error');
+        }
+    });
+});
+
+function deleteOnlineClass(id) {
+    Swal.fire({
+        title: 'Are you sure?',
+        text: "You won't be able to revert this!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajax({
+                url: `/online-classes/${id}`,
+                type: 'DELETE',
+                data: {
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Deleted!',
+                        text: 'Online class has been deleted.',
+                        timer: 2000,
+                        showConfirmButton: false
+                    }).then(() => {
+                        location.reload();
+                    });
+                },
+                error: function() {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error!',
+                        text: 'Something went wrong.',
+                    });
+                }
+            });
+        }
+    });
+}
+</script>
+
+<script>
    // Share class link functionality
    function shareClassLink(element) {
        const row = element.closest('tr');
        const courseName = row.querySelector('.products h6').textContent;
        const courseCode = row.querySelector('.products span').textContent;
-       const date = row.cells[5].textContent; // Adjusted for new column
-       const time = row.cells[6].textContent; // Adjusted for new column
+       const date = row.cells[7].textContent; // Adjusted for new column
+       const time = row.cells[8].textContent; // Adjusted for new column
 
        // Generate a sample meeting link (in real implementation, this would come from database)
        const meetingLink = `https://zoom.us/j/123456789?pwd=example`;
@@ -548,40 +785,5 @@
 
        window.open(whatsappUrl, '_blank');
    }
-
-   // Existing edit functionality (updated for new column positions)
-   document.querySelectorAll('.dropdown-item[data-bs-target="#editOnlineClass-offcanvas"]').forEach(btn => {
-       btn.addEventListener('click', function () {
-           let row = this.closest('tr');
-
-           // Department
-           document.getElementById('editDepartment').value = row.cells[1].innerText.trim();
-
-           // Semester
-           let semesterNumber = row.cells[2].innerText.trim();
-           document.getElementById('editSemester').value = semesterNumber;
-
-           // Course Name & Code
-           document.getElementById('editCourseName').value = row.querySelector('.products h6').innerText.trim();
-           document.getElementById('editCourseCode').value = row.querySelector('.products span').innerText.trim();
-
-           // Description (new field)
-           document.getElementById('editDescription').value = row.cells[4].innerText.trim();
-
-           // Meeting Type (adjusted column index)
-           let linkText = row.cells[7].innerText.trim();
-           let linkSelect = document.getElementById('editLink');
-           for (let option of linkSelect.options) {
-               if (option.text.trim().toLowerCase() === linkText.toLowerCase()) {
-                   linkSelect.value = option.value;
-                   break;
-               }
-           }
-
-           // Status (adjusted column index)
-           let statusText = row.querySelector('.badge').innerText.trim();
-           document.getElementById('editStatus').value = statusText;
-       });
-   });
 </script>
 

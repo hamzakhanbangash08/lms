@@ -1,3 +1,4 @@
+
 @extends('frontend.layouts.main_master')
 @section('content')
 <div class="content-body">
@@ -24,32 +25,22 @@
                   <!-- Program Filter -->
                   <div class="col-md-4">
                      <label class="form-label small mb-1"><i class="fas fa-graduation-cap me-1"></i> Program</label>
-                     <select class="form-select  select2">
+                     <select id="programFilter" class="form-select select2">
                         <option value="">All Programs</option>
-                        <option>Bachelor </option>
-                        <option>DAE Mechanical</option>
-                        <option>MBA</option>
+                        @foreach($programs as $program)
+                           <option value="{{ $program->program_title }}">{{ $program->program_title }}</option>
+                        @endforeach
                      </select>
                   </div>
-                  <!-- Department Filter -->
+                  <!-- Batch Name Filter -->
                   <div class="col-md-4">
-                     <label class="form-label small mb-1"><i class="fas fa-building me-1"></i> Department</label>
-                     <select class="form-select form-select-sm select2">
-                        <option value="">All Departments</option>
-                        <option>Computer Science</option>
-                        <option>Electrical</option>
-                        <option>Mechanical</option>
-                     </select>
+                     <label class="form-label small mb-1"><i class="fas fa-tag me-1"></i> Batch Name</label>
+                     <input type="text" id="batchNameFilter" class="form-control form-control-sm" placeholder="Search by batch name...">
                   </div>
                   <!-- Session Filter -->
                   <div class="col-md-4">
                      <label class="form-label small mb-1"><i class="fas fa-calendar me-1"></i> Session</label>
-                     <select class="form-select form-select-sm select2">
-                        <option value="">All Sessions</option>
-                        <option>2020 - 2024</option>
-                        <option>2021 - 2025</option>
-                        <option>Spring 2024</option>
-                     </select>
+                     <input type="text" id="sessionFilter" class="form-control form-control-sm" placeholder="Search by session...">
                   </div>
                </div>
             </div>
@@ -68,78 +59,25 @@
                         <th>Action</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody id="batchTableBody">
+                        @foreach($batches as $batch)
                         <tr>
-                        <td>BSCS 2021</td>
-                        <td>2021 - 2025</td>
-                        <td>Bachelor </td>
-
-                        <td>
-                            <div class="dropdown">
-                            <div class="btn-link" data-bs-toggle="dropdown">
-                                <i class="fas fa-ellipsis-v"></i>
-                            </div>
-                            <div class="dropdown-menu dropdown-menu-end">
-                                <a class="dropdown-item" href="#" data-bs-toggle="offcanvas" data-bs-target="#editBatch-offcanvas">Edit</a>
-                                <a class="dropdown-item text-danger" href="#">Delete</a>
-                            </div>
-                            </div>
-                        </td>
+                            <td>{{ $batch->batch_name }}</td>
+                            <td>{{ $batch->session_year }}</td>
+                            <td>{{ $batch->program->program_title }}</td>
+                            <td>
+                                <div class="dropdown">
+                                    <div class="btn-link" data-bs-toggle="dropdown">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </div>
+                                    <div class="dropdown-menu dropdown-menu-end">
+                                        <a class="dropdown-item" href="javascript:void(0)" onclick="editBatch({{ $batch->id }})">Edit</a>
+                                        <a class="dropdown-item text-danger" href="javascript:void(0)" onclick="deleteBatch({{ $batch->id }})">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
                         </tr>
-
-                        <tr>
-                        <td>DAE Mechanical 2022</td>
-                        <td>2022 - 2025</td>
-                        <td>MS</td>
-
-                        <td>
-                            <div class="dropdown">
-                            <div class="btn-link" data-bs-toggle="dropdown">
-                                <i class="fas fa-ellipsis-v"></i>
-                            </div>
-                            <div class="dropdown-menu dropdown-menu-end">
-                                <a class="dropdown-item" href="#" data-bs-toggle="offcanvas" data-bs-target="#editBatch-offcanvas">Edit</a>
-                                <a class="dropdown-item text-danger" href="#">Delete</a>
-                            </div>
-                            </div>
-                        </td>
-                        </tr>
-
-                        <tr>
-                        <td>MBA 2023</td>
-                        <td> 2023 - 2025</td>
-                        <td>DAE</td>
-
-                        <td>
-                            <div class="dropdown">
-                            <div class="btn-link" data-bs-toggle="dropdown">
-                                <i class="fas fa-ellipsis-v"></i>
-                            </div>
-                            <div class="dropdown-menu dropdown-menu-end">
-                                <a class="dropdown-item" href="#" data-bs-toggle="offcanvas" data-bs-target="#editBatch-offcanvas">Edit</a>
-                                <a class="dropdown-item text-danger" href="#">Delete</a>
-                            </div>
-                            </div>
-                        </td>
-                        </tr>
-
-                        <tr>
-                        <td>MSCS 2024</td>
-                        <td>2024 - 2026</td>
-                        <td>Technical Skill Course</td>
-
-                        <td>
-                            <div class="dropdown">
-                            <div class="btn-link" data-bs-toggle="dropdown">
-                                <i class="fas fa-ellipsis-v"></i>
-                            </div>
-                            <div class="dropdown-menu dropdown-menu-end">
-                                <a class="dropdown-item" href="#" data-bs-toggle="offcanvas" data-bs-target="#editBatch-offcanvas">Edit</a>
-                                <a class="dropdown-item text-danger" href="#">Delete</a>
-                            </div>
-                            </div>
-                        </td>
-                        </tr>
+                        @endforeach
                     </tbody>
                 </table>
 
@@ -156,27 +94,36 @@
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
    </div>
    <div class="offcanvas-body">
-      <form id="addBatchForm">
+      <form id="addBatchForm" action="{{ route('batch.store') }}" method="POST">
+         @csrf
          <!-- Batch Name -->
          <div class="mb-3">
             <label class="form-label">Batch Name/Code <span class="text-danger">*</span></label>
-            <input type="text" class="form-control" id="batchName" name="batchName" placeholder="e.g. BSCS-2021">
+            <input type="text" class="form-control @error('batchName') is-invalid @enderror" id="batch_name" name="batchName" placeholder="e.g. BSCS-2021" value="{{ old('batchName') }}">
+            @error('batchName')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
          </div>
           <!-- Session -->
          <div class="mb-3">
             <label class="form-label">Session/Year <span class="text-danger">*</span></label>
-            <input type="text" class="form-control" id="batchSession" name="batchSession" placeholder="e.g. 2021 - 2025, Spring 2024">
+            <input type="text" class="form-control @error('session_year') is-invalid @enderror" id="batchSession" name="session_year" placeholder="e.g. 2021 - 2025, Spring 2024" value="{{ old('session_year') }}">
+            @error('session_year')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
          </div>
          <!-- Program -->
          <div class="mb-3">
             <label class="form-label">Program <span class="text-danger">*</span></label>
-            <select id="batchProgram" name="batchProgram" class="form-select select2">
+            <select id="batchProgram" name="program_id" class="form-select select2 @error('program_id') is-invalid @enderror">
                <option value="">Select Program</option>
-               <option>Bachelor</option>
-               <option>MS</option>
-               <option>DAE</option>
-               <option>Technical Skill Course</option>
+               @foreach($programs as $program)
+                  <option value="{{ $program->id }}" {{ old('program_id') == $program->id ? 'selected' : '' }}>{{ $program->program_title }}</option>
+               @endforeach
             </select>
+            @error('program_id')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
          </div>
 
 
@@ -197,27 +144,37 @@
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
    </div>
    <div class="offcanvas-body">
-      <form id="editBatchForm">
+      <form id="editBatchForm" method="POST" action="{{ route('batch.store') }}">
+         @csrf
+         <input type="hidden" id="batchIdEdit" name="batch_id">
          <!-- Batch Name -->
          <div class="mb-3">
             <label class="form-label">Batch Name/Code <span class="text-danger">*</span></label>
-            <input type="text" class="form-control" id="batchNameEdit" name="batchName" placeholder="e.g. BSCS-2021">
+            <input type="text" class="form-control @error('batchName') is-invalid @enderror" id="batchNameEdit" name="batchName" placeholder="e.g. BSCS-2021" value="{{ old('batchName') }}">
+            @error('batchName')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
          </div>
          <!-- Session -->
          <div class="mb-3">
             <label class="form-label">Session/Year <span class="text-danger">*</span></label>
-            <input type="text" class="form-control" id="batchSessionEdit" name="batchSession" placeholder="e.g. 2021 - 2025, Spring 2024">
+            <input type="text" class="form-control @error('session_year') is-invalid @enderror" id="batchSessionEdit" name="session_year" placeholder="e.g. 2021 - 2025, Spring 2024" value="{{ old('session_year') }}">
+            @error('session_year')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
          </div>
          <!-- Program -->
          <div class="mb-3">
             <label class="form-label">Program <span class="text-danger">*</span></label>
-            <select id="batchProgramEdit" name="batchProgram" class="form-select  select2">
+            <select id="batchProgramEdit" name="program_id" class="form-select select2 @error('program_id') is-invalid @enderror">
                <option value="">Select Program</option>
-               <option>	Bachelor</option>
-               <option>MS</option>
-               <option>DAE</option>
-               <option>Technical Skill Course</option>
+               @foreach($programs as $program)
+                  <option value="{{ $program->id }}" {{ old('program_id') == $program->id ? 'selected' : '' }}>{{ $program->program_title }}</option>
+               @endforeach
             </select>
+            @error('program_id')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
          </div>
 
 
@@ -231,69 +188,208 @@
 </div>
 
 @endsection
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-<script>
-    $(document).ready(function () {
-  // Pehle sab select2 ko initialize kar do
-  $('.select2').select2({
-    width: '100%'
-  });
-
-  // Jab edit batch offcanvas open ho to specifically is select ko re-init karo
-  $('#editBatch-offcanvas').on('shown.bs.offcanvas', function () {
-    $('#batchProgramEdit').select2({
-      dropdownParent: $('#editBatch-offcanvas'), // Important for offcanvas
-      width: '100%'
-    });
-  });
-});
-
-</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
-$(document).ready(function () {
-  // Sab select2 ko initialize karo
-  $('.select2').select2({
-    width: '100%'
-  });
-
-  // Edit Batch ke liye
-  $('#editBatch-offcanvas').on('shown.bs.offcanvas', function () {
-    $('#batchProgramEdit, #batchDepartmentsEdit').select2({
-      dropdownParent: $('#editBatch-offcanvas'),
-      width: '100%'
+$(document).ready(function() {
+    @if(session('success'))
+        Swal.fire({
+            title: 'Success!',
+            text: '{{ session('success') }}',
+            icon: 'success',
+            timer: 3000,
+            showConfirmButton: false
+        });
+    @endif
+    // Initialize select2 for filter dropdowns
+    $('.select2').select2({
+        width: '100%'
     });
-  });
-
-  // Add Batch ke liye
-  $('#addBatch-offcanvas').on('shown.bs.offcanvas', function () {
-    $('#batchProgram, #batchDepartments').select2({
-      dropdownParent: $('#addBatch-offcanvas'),
-      width: '100%'
+    
+    // Initialize select2 when Add Batch offcanvas is shown
+    $('#addBatch-offcanvas').on('shown.bs.offcanvas', function () {
+        $('#batchProgram').select2({
+            dropdownParent: $('#addBatch-offcanvas'),
+            width: '100%'
+        });
     });
-  });
+    
+    // Initialize select2 when Edit Batch offcanvas is shown
+    $('#editBatch-offcanvas').on('shown.bs.offcanvas', function () {
+        $('#batchProgramEdit').select2({
+            dropdownParent: $('#editBatch-offcanvas'),
+            width: '100%'
+        });
+    });
+    
+    // Toggle filters
+    $('#toggleFilters').click(function() {
+        $('#filterCard').toggle();
+    });
+
+    // Filter functionality
+    let searchTimeout;
+    $('#programFilter, #batchNameFilter, #sessionFilter').on('input change', function() {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(function() {
+            searchBatches();
+        }, 300);
+    });
+
+    function searchBatches() {
+        const programFilter = $('#programFilter').val();
+        const batchNameFilter = $('#batchNameFilter').val();
+        const sessionFilter = $('#sessionFilter').val();
+        
+        $.ajax({
+            url: '{{ route('batch.index') }}',
+            method: 'GET',
+            data: {
+                program: programFilter,
+                batch_name: batchNameFilter,
+                session: sessionFilter
+            },
+            success: function(response) {
+                updateTable(response.batches);
+            },
+            error: function(xhr, status, error) {
+                console.error('Search failed:', error);
+            }
+        });
+    }
+
+    function updateTable(batches) {
+        let tbody = $('#batchTableBody');
+        tbody.empty();
+        
+        if (batches.length === 0) {
+            tbody.append('<tr><td colspan="4" class="text-center">No batches found</td></tr>');
+            return;
+        }
+        
+        batches.forEach(function(batch) {
+            tbody.append(`
+                <tr>
+                    <td>${batch.batch_name}</td>
+                    <td>${batch.session_year}</td>
+                    <td>${batch.program.program_title}</td>
+                    <td>
+                        <div class="dropdown">
+                            <div class="btn-link" data-bs-toggle="dropdown">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </div>
+                            <div class="dropdown-menu dropdown-menu-end">
+                                <a class="dropdown-item" href="javascript:void(0)" onclick="editBatch(${batch.id})">Edit</a>
+                                <a class="dropdown-item text-danger" href="javascript:void(0)" onclick="deleteBatch(${batch.id})">Delete</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            `);
+        });
+    }
 });
-</script>
-<script>
-$(document).ready(function () {
-  // By default sab select2 initialize
-  $('.select2').select2({ width: '100%' });
 
-  // Add Batch Offcanvas open hone ke baad
-  $('#addBatch-offcanvas').on('shown.bs.offcanvas', function () {
-    $('#batchProgram, #batchDepartment, #batchDepartments').select2({
-      dropdownParent: $('#addBatch-offcanvas'),
-      width: '100%'
+function deleteBatch(id) {
+    Swal.fire({
+        title: 'Are you sure?',
+        text: "You won't be able to revert this!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajax({
+                url: '{{ route('batch.destroy', 'PLACEHOLDER') }}'.replace('PLACEHOLDER', id),
+                type: 'DELETE',
+                data: {
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    Swal.fire(
+                        'Deleted!',
+                        'Batch has been deleted.',
+                        'success'
+                    ).then(() => {
+                        location.reload();
+                    });
+                },
+                error: function() {
+                    Swal.fire(
+                        'Error!',
+                        'Something went wrong.',
+                        'error'
+                    );
+                }
+            });
+        }
     });
-  });
+}
 
-  // Edit Batch Offcanvas open hone ke baad
-  $('#editBatch-offcanvas').on('shown.bs.offcanvas', function () {
-    $('#batchProgramEdit, #batchDepartmentEdit, #batchDepartmentsEdit').select2({
-      dropdownParent: $('#editBatch-offcanvas'),
-      width: '100%'
+function editBatch(batchId) {
+    fetch(`/batch/${batchId}/edit`, {
+        method: 'GET',
+        headers: {
+            'Accept': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        const batch = data.batch;
+        document.getElementById('batchNameEdit').value = batch.batch_name || '';
+        document.getElementById('batchSessionEdit').value = batch.session_year || '';
+        document.getElementById('batchIdEdit').value = batchId;
+        $('#batchProgramEdit').val(batch.program_id).trigger('change');
     });
-  });
+
+    var offcanvas = new bootstrap.Offcanvas(document.getElementById('editBatch-offcanvas'));
+    offcanvas.show();
+}
+
+// Handle edit form submission
+$('#editBatchForm').on('submit', function(e) {
+    e.preventDefault();
+    
+    const batchId = document.getElementById('batchIdEdit').value;
+    const formData = new FormData();
+    formData.append('_token', '{{ csrf_token() }}');
+    formData.append('batch_id', batchId);
+    formData.append('batchName', document.getElementById('batchNameEdit').value);
+    formData.append('session_year', document.getElementById('batchSessionEdit').value);
+    formData.append('program_id', document.getElementById('batchProgramEdit').value);
+    
+    fetch('{{ route('batch.store') }}', {
+        method: 'POST',
+        headers: {
+            'Accept': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            Swal.fire({
+                icon: 'success',
+                title: 'Updated!',
+                text: data.message,
+                timer: 1500,
+                showConfirmButton: false
+            }).then(() => {
+                location.reload();
+            });
+        }
+    })
+    .catch(error => {
+        Swal.fire('Error', 'Update failed', 'error');
+    });
 });
+
 </script>

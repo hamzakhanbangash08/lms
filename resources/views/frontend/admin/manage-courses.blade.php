@@ -44,73 +44,58 @@
          <div class="card mb-3" id="filterCard" style="display:none;">
             <div class="card-body">
                <div class="row g-3">
-                  <!-- program -->
+                  <!-- Program Filter -->
                   <div class="col-md-4">
-                     <label class="form-label small mb-1"><i class="fas fa-tags me-1"></i> program</label>
-                     <select class="form-select form-select-sm select2">
-                        <option value="">All program</option>
-                        <option>Bachelor</option>
-                        <option>Bachelor</option>
-                        <option>DAE</option>
-                        <option>Technical Skill Course</option>
+                     <label class="form-label small mb-1"><i class="fas fa-graduation-cap me-1"></i> Program</label>
+                     <select id="programFilter" class="form-select form-select-sm select2">
+                        <option value="">All Programs</option>
+                        @foreach($programs as $program)
+                           <option value="{{ $program->program_title }}">{{ $program->program_title }}</option>
+                        @endforeach
                      </select>
                   </div>
-                  <!-- batch -->
+                  <!-- Batch Filter -->
                   <div class="col-md-4">
-                     <label class="form-label small mb-1"><i class="fas fa-graduation-cap me-1"></i> Batch</label>
-                     <select class="form-select form-select-sm select2">
-                        <option value="">All Batch</option>
-                        <option>2021–2025</option>
-                        <option>2024–2026</option>
-                        <option>2023–2027</option>
-                        <option>2021–2025</option>
-                        <option>2024–2026</option>
-                        <option>2021–2025</option>
+                     <label class="form-label small mb-1"><i class="fas fa-tag me-1"></i> Batch</label>
+                     <select id="batchFilter" class="form-select form-select-sm select2">
+                        <option value="">All Batches</option>
+                        @foreach($batches as $batch)
+                           <option value="{{ $batch->batch_name }}">{{ $batch->batch_name }} ({{ $batch->session_year }})</option>
+                        @endforeach
                      </select>
                   </div>
                   <!-- Department Filter -->
                   <div class="col-md-4">
                      <label class="form-label small mb-1"><i class="fas fa-building me-1"></i> Department</label>
-                     <select class="form-select form-select-sm select2">
+                     <select id="departmentFilter" class="form-select form-select-sm select2">
                         <option value="">All Departments</option>
-                        <option>Computer Science</option>
-                        <option>Software Engineering</option>
-                        <option>Information Technology</option>
+                        @foreach($departments as $department)
+                           <option value="{{ $department->department_name }}">{{ $department->department_name }}</option>
+                        @endforeach
                      </select>
                   </div>
                   <!-- Semester Filter -->
                   <div class="col-md-4">
                      <label class="form-label small mb-1"><i class="fas fa-calendar-alt me-1"></i> Semester</label>
-                     <select class="form-select form-select-sm select2">
+                     <select id="semesterFilter" class="form-select form-select-sm select2">
                         <option value="">All Semesters</option>
-                        <option>1st Semester</option>
-                        <option>2nd Semester</option>
-                        <option>3rd Semester</option>
-                        <option>4th Semester</option>
-                        <option>5th Semester</option>
-                        <option>6th Semester</option>
-                        <option>7th Semester</option>
-                        <option>8th Semester</option>
+                        @foreach($semesters as $semester)
+                           <option value="{{ $semester->semester_name }}">{{ $semester->semester_name }}</option>
+                        @endforeach
                      </select>
                   </div>
                   <!-- Course Filter -->
                   <div class="col-md-4">
                      <label class="form-label small mb-1"><i class="fas fa-book me-1"></i> Course</label>
-                     <select class="form-select form-select-sm select2">
-                        <option value="">All Courses</option>
-                        <option>Web Development</option>
-                        <option>Database Systems</option>
-                        <option>AI & ML</option>
-                        <option>Cyber Security</option>
-                     </select>
+                     <input type="text" id="courseFilter" class="form-control form-control-sm" placeholder="Search by course name...">
                   </div>
                   <!-- Status Filter -->
                   <div class="col-md-4">
                      <label class="form-label small mb-1"><i class="fas fa-tasks me-1"></i> Status</label>
-                     <select class="form-select form-select-sm select2">
+                     <select id="statusFilter" class="form-select form-select-sm select2">
                         <option value="">All Status</option>
-                        <option>Active</option>
-                        <option>In active</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
                      </select>
                   </div>
                </div>
@@ -207,15 +192,15 @@
                               <th>action</th>
                            </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="courseTableBody">
+                           @foreach($courses as $course)
                            <tr>
                               <td>
                                  <div class="form-check custom-checkbox">
-                                    <input type="checkbox" class="form-check-input" id="customCheckBox15" required="">
-                                    <label class="form-check-label" for="customCheckBox15"></label>
+                                    <input type="checkbox" class="form-check-input" id="customCheckBox{{ $course->id }}">
+                                    <label class="form-check-label" for="customCheckBox{{ $course->id }}"></label>
                                  </div>
                               </td>
-                              <!-- <td><span>05</span></td> -->
                               <td>
                                  <div class="products">
                                     <div class="d-flex align-items-center justify-content-center me-3">
@@ -223,33 +208,28 @@
                                           <img src="../assets/images/logo/figma.png" alt="">
                                        </div>
                                        <div>
-                                          <h6>Introduction to Information</h6>
-                                          <span class="text-primary">INV-1000</span>
+                                          <h6>{{ $course->course_name }}</h6>
+                                          <span class="text-primary">{{ $course->course_code }}</span>
                                        </div>
                                     </div>
                                  </div>
                               </td>
-                              <td>3</td>
-                              <td>45</td>
-                              <!-- MCH = 3 × 15 -->
-                              <td>CS</td>
-                              <td>BS</td>
-                              <td>2021–2025</td>
-                              <td>6th</td>
-                              <!-- <td><span>06 Feb 2023</span></td>
-                                 <td>
-                                 	<span>19 Feb 2023</span>
-                                 </td> -->
+                              <td>{{ $course->credit_hours }}</td>
+                              <td>{{ $course->minimum_contact_hours }}</td>
+                              <td>{{ $course->department->department_name ?? 'N/A' }}</td>
+                              <td>{{ $course->program->program_title ?? 'N/A' }}</td>
+                              <td>{{ $course->batch->batch_name ?? 'N/A' }} ({{ $course->batch->session_year ?? '' }})</td>
+                              <td>{{ $course->semester->semester_name ?? 'N/A' }}</td>
                               <td>
-                                 <div class="avatar-list avatar-list-stacked">
+                                 <!-- <div class="avatar-list avatar-list-stacked">
                                     <img src="../assets/images/contacts/pic666.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                    <img src="../assets/images/contacts/pic555.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                    <img src="../assets/images/contacts/pic1.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                    <img src="../assets/images/contacts/pic666.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                 </div>
+                                 </div> -->
+                                 {{ $course->instructor->name }}
                               </td>
                               <td>
-                                 <span class="badge badge-primary light border-0"> Active <i class="fa fa-check-circle me-1"></i></span>
+                                 <span class="badge badge-{{ $course->status == 'Active' ? 'primary' : 'secondary' }} light border-0">
+                                    {{ $course->status }} <i class="fa fa-check-circle me-1"></i>
+                                 </span>
                               </td>
                               <td>
                                  <div class="dropdown">
@@ -261,313 +241,20 @@
                                        </svg>
                                     </div>
                                     <div class="dropdown-menu dropdown-menu-right">
-                                       <!-- <a class="dropdown-item" href="view-manage-courses.php">View</a> -->
                                        <a class="dropdown-item" href="javascript:void(0);" role="button"
                                           data-bs-toggle="offcanvas"
                                           data-bs-target="#editCourse-offcanvas"
-                                          onclick="editCourse(1)"
-                                          >Edit</a>
-                                       <!-- <a class="dropdown-item" href="javascript:void(0);" onclick="editCourse(1)">Edit</a> -->
-                                       <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                                          onclick="editCourse({{ $course->id }})">Edit</a>
+                                       <form action="{{ route('courses.destroy', $course->id) }}" method="POST" style="display: inline;">
+                                          @csrf
+                                          @method('DELETE')
+                                          <button type="submit" class="dropdown-item" onclick="return confirm('Are you sure you want to delete {{ $course->course_name }}?')">Delete</button>
+                                       </form>
                                     </div>
                                  </div>
                               </td>
                            </tr>
-                           <tr>
-                              <td>
-                                 <div class="form-check custom-checkbox">
-                                    <input type="checkbox" class="form-check-input" id="customCheckBox12" required="">
-                                    <label class="form-check-label" for="customCheckBox12"></label>
-                                 </div>
-                              </td>
-                              <!-- <td><span>12</span></td> -->
-                              <td>
-                                 <div class="products">
-                                    <div class="d-flex align-items-center justify-content-center me-3">
-                                       <div class="avatar avatar-md rounded bg-light d-flex align-items-center justify-content-center me-3">
-                                          <img src="../assets/images/logo/python.png" alt="">
-                                       </div>
-                                       <div>
-                                          <h6>Programming Fundamentals </h6>
-                                          <span class="text-primary">INV-3456</span>
-                                       </div>
-                                    </div>
-                                 </div>
-                              </td>
-                              <td>3</td>
-                              <td>45</td>
-                              <td>SE</td>
-                              <td>MS</td>
-                              <td>2024–2026</td>
-                              <td>5th</td>
-                              <!-- <td><span>06 Feb 2023</span></td>
-                                 <td>
-                                 	<span>19 Feb 2023</span>
-                                 </td> -->
-                              <td>
-                                 <div class="avatar-list avatar-list-stacked">
-                                    <img src="../assets/images/contacts/pic666.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                    <img src="../assets/images/contacts/pic555.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                    <img src="../assets/images/contacts/pic666.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                 </div>
-                              </td>
-                              <td>
-                                 <span class="badge badge-primary light border-0"> Active <i class="fa fa-check-circle me-1"></i></span>
-                              </td>
-                              <td>
-                                 <div class="dropdown">
-                                    <div class="btn-link" data-bs-toggle="dropdown">
-                                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                          <path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                          <path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                          <path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                       </svg>
-                                    </div>
-                                    <div class="dropdown-menu dropdown-menu-right">
-                                       <!-- <a class="dropdown-item" href="view-manage-courses.php">View</a> -->
-                                       <a class="dropdown-item" href="javascript:void(0);" role="button" data-bs-toggle="offcanvas" data-bs-target="#editCourse-offcanvas">Edit</a>
-                                       <!-- <a class="dropdown-item" href="javascript:void(0);" onclick="editCourse(2)">Edit</a> -->
-                                       <a class="dropdown-item" href="javascript:void(0);">Delete</a>
-                                    </div>
-                                 </div>
-                              </td>
-                           </tr>
-                           <tr>
-                              <td>
-                                 <div class="form-check custom-checkbox">
-                                    <input type="checkbox" class="form-check-input" id="customCheckBox12" required="">
-                                    <label class="form-check-label" for="customCheckBox12"></label>
-                                 </div>
-                              </td>
-                              <!-- <td><span>12</span></td> -->
-                              <td>
-                                 <div class="products">
-                                    <div class="d-flex align-items-center justify-content-center me-3">
-                                       <div class="avatar avatar-md rounded bg-light d-flex align-items-center justify-content-center me-3">
-                                          <img src="../assets/images/logo/python.png" alt="">
-                                       </div>
-                                       <div>
-                                          <h6>Poetry </h6>
-                                          <span class="text-primary">CS1004</span>
-                                       </div>
-                                    </div>
-                                 </div>
-                              </td>
-                              <td>3</td>
-                              <td>45</td>
-                              <td>Urdu</td>
-                              <td>PHD</td>
-                              <td>2023–2027</td>
-                              <td>4th</td>
-                              <!-- <td><span>06 Feb 2023</span></td>
-                                 <td>
-                                 	<span>19 Feb 2023</span>
-                                 </td> -->
-                              <td>
-                                 <div class="avatar-list avatar-list-stacked">
-                                    <img src="../assets/images/contacts/pic666.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                    <img src="../assets/images/contacts/pic555.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                    <img src="../assets/images/contacts/pic666.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                 </div>
-                              </td>
-                              <td><span class="badge badge-primary light border-0"> Active <i class="fa fa-check-circle me-1"></i></span></td>
-                              <td>
-                                 <div class="dropdown">
-                                    <div class="btn-link" data-bs-toggle="dropdown">
-                                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                          <path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                          <path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                          <path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                       </svg>
-                                    </div>
-                                    <div class="dropdown-menu dropdown-menu-right">
-                                       <!-- <a class="dropdown-item" href="view-manage-courses.php">View</a> -->
-                                       <a class="dropdown-item" href="javascript:void(0);" role="button" data-bs-toggle="offcanvas" data-bs-target="#editCourse-offcanvas">Edit</a>
-                                       <!-- <a class="dropdown-item" href="javascript:void(0);" onclick="editCourse(3)">Edit</a> -->
-                                       <a class="dropdown-item" href="javascript:void(0);">Delete</a>
-                                    </div>
-                                 </div>
-                              </td>
-                           </tr>
-                           <!-- start -->
-                           <tr>
-                              <td>
-                                 <div class="form-check custom-checkbox">
-                                    <input type="checkbox" class="form-check-input" id="customCheckBox13" required="">
-                                    <label class="form-check-label" for="customCheckBox13"></label>
-                                 </div>
-                              </td>
-                              <!-- <td><span>03</span></td> -->
-                              <td>
-                                 <div class="products">
-                                    <div class="d-flex align-items-center justify-content-center me-3">
-                                       <div class="avatar avatar-md rounded bg-light d-flex align-items-center justify-content-center me-3">
-                                          <img src="../assets/images/logo/python.png" alt="">
-                                       </div>
-                                       <div>
-                                          <h6>Grammer</h6>
-                                          <span class="text-primary">ENG-1000</span>
-                                       </div>
-                                    </div>
-                                 </div>
-                              </td>
-                              <td>3</td>
-                              <td>45</td>
-                              <td>English</td>
-                              <td>BS</td>
-                              <td>2021–2025</td>
-                              <td>3rd</td>
-                              <!-- <td><span>06 Feb 2023</span></td>
-                                 <td>
-                                 	<span>19 Feb 2023</span>
-                                 </td> -->
-                              <td>
-                                 <div class="avatar-list avatar-list-stacked">
-                                    <img src="../assets/images/contacts/pic666.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                    <img src="../assets/images/contacts/pic555.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                    <img src="../assets/images/contacts/pic666.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                 </div>
-                              </td>
-                              <td>
-                                 <span class="badge badge-primary light border-0"> Active <i class="fa fa-check-circle me-1"></i></span>
-                              </td>
-                              <td>
-                                 <div class="dropdown">
-                                    <div class="btn-link" data-bs-toggle="dropdown">
-                                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                          <path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                          <path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                          <path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                       </svg>
-                                    </div>
-                                    <div class="dropdown-menu dropdown-menu-right">
-                                       <!-- <a class="dropdown-item" href="view-manage-courses.php">View</a> -->
-                                       <a class="dropdown-item" href="javascript:void(0);" role="button" data-bs-toggle="offcanvas" data-bs-target="#editCourse-offcanvas">Edit</a>
-                                       <!-- <a class="dropdown-item" href="javascript:void(0);" onclick="editCourse(4)">Edit</a> -->
-                                       <a class="dropdown-item" href="javascript:void(0);">Delete</a>
-                                    </div>
-                                 </div>
-                              </td>
-                           </tr>
-                           <tr>
-                              <td>
-                                 <div class="form-check custom-checkbox">
-                                    <input type="checkbox" class="form-check-input" id="customCheckBox14" required="">
-                                    <label class="form-check-label" for="customCheckBox14"></label>
-                                 </div>
-                              </td>
-                              <!-- <td><span>04</span></td> -->
-                              <td>
-                                 <div class="products">
-                                    <div class="d-flex align-items-center justify-content-center me-3">
-                                       <div class="avatar avatar-md rounded bg-light d-flex align-items-center justify-content-center me-3">
-                                          <img src="../assets/images/logo/python.png" alt="">
-                                       </div>
-                                       <div>
-                                          <h6>Linear Algebra  </h6>
-                                          <span class="text-primary">INV-100023456</span>
-                                       </div>
-                                    </div>
-                                 </div>
-                              </td>
-                              <td>3</td>
-                              <td>45</td>
-                              <td>Math</td>
-                              <td>MS</td>
-                              <td>2024–2026</td>
-                              <td>2nd</td>
-                              <!-- <td><span>06 Feb 2023</span></td>
-                                 <td>
-                                 	<span>19 Feb 2023</span>
-                                 </td> -->
-                              <td>
-                                 <div class="avatar-list avatar-list-stacked">
-                                    <img src="../assets/images/contacts/pic666.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                    <img src="../assets/images/contacts/pic555.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                    <img src="../assets/images/contacts/pic666.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                 </div>
-                              </td>
-                              <td>
-                                 <span class="badge badge-primary light border-0"> Active <i class="fa fa-check-circle me-1"></i></span>
-                              </td>
-                              <td>
-                                 <div class="dropdown">
-                                    <div class="btn-link" data-bs-toggle="dropdown">
-                                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                          <path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                          <path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                          <path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                       </svg>
-                                    </div>
-                                    <div class="dropdown-menu dropdown-menu-right">
-                                       <a class="dropdown-item" href="javascript:void(0);" role="button" data-bs-toggle="offcanvas" data-bs-target="#editCourse-offcanvas">Edit</a>
-                                       <a class="dropdown-item" href="#">View</a>
-                                       <!-- <a class="dropdown-item" href="javascript:void(0);" onclick="editCourse(5)">Edit</a> -->
-                                       <a class="dropdown-item" href="javascript:void(0);">Delete</a>
-                                    </div>
-                                 </div>
-                              </td>
-                           </tr>
-                           <tr>
-                              <td>
-                                 <div class="form-check custom-checkbox">
-                                    <input type="checkbox" class="form-check-input" id="customCheckBox15" required="">
-                                    <label class="form-check-label" for="customCheckBox15"></label>
-                                 </div>
-                              </td>
-                              <!-- <td><span>05</span></td> -->
-                              <td>
-                                 <div class="products">
-                                    <div class="d-flex align-items-center justify-content-center me-3">
-                                       <div class="avatar avatar-md rounded bg-light d-flex align-items-center justify-content-center me-3">
-                                          <img src="../assets/images/logo/python.png" alt="">
-                                       </div>
-                                       <div>
-                                          <h6>Marketing</h6>
-                                          <span class="text-primary">BBA-123</span>
-                                       </div>
-                                    </div>
-                                 </div>
-                              </td>
-                              <td>3</td>
-                              <td>45</td>
-                              <td>BBA</td>
-                              <td>BS</td>
-                              <td>2021–2025</td>
-                              <td>1st</td>
-                              <!-- <td><span>06 Feb 2023</span></td>
-                                 <td>
-                                 	<span>19 Feb 2023</span>
-                                 </td> -->
-                              <td>
-                                 <div class="avatar-list avatar-list-stacked">
-                                    <img src="../assets/images/contacts/pic666.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                    <img src="../assets/images/contacts/pic555.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                    <img src="../assets/images/contacts/pic1.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                    <img src="../assets/images/contacts/pic666.jpg" class="avatar avatar-md rounded-circle" alt="">
-                                 </div>
-                              </td>
-                              <td>
-                                 <span class="badge badge-warning light border-0"> Pending <i class="fas fa-clock me-1"></i></span>
-                              </td>
-                              <td>
-                                 <div class="dropdown">
-                                    <div class="btn-link" data-bs-toggle="dropdown">
-                                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                          <path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                          <path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                          <path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                       </svg>
-                                    </div>
-                                    <div class="dropdown-menu dropdown-menu-right">
-                                       <!-- <a class="dropdown-item" href="view-manage-courses.php">View</a> -->
-                                       <a class="dropdown-item" href="javascript:void(0);" role="button" data-bs-toggle="offcanvas" data-bs-target="#editCourse-offcanvas">Edit</a>
-                                       <!-- <a class="dropdown-item" href="javascript:void(0);" onclick="editCourse(6)">Edit</a> -->
-                                       <a class="dropdown-item" href="javascript:void(0);">Delete</a>
-                                    </div>
-                                 </div>
-                              </td>
-                           </tr>
+                           @endforeach
                         </tbody>
                      </table>
                   </div>
@@ -587,89 +274,79 @@
    </div>
    <div class="offcanvas-body">
       <div class="container-fluid">
-         <form>
+         <form action="{{ route('courses.store') }}" method="POST" id="addCourseForm">
+            @csrf
             <div class="row">
                <div class="col-xl-6 mb-3">
                   <label for="courseName" class="form-label">Course Name <span class="text-danger">*</span></label>
-                  <input type="text" class="form-control" id="courseName" placeholder="Enter course name">
+                  <input type="text" class="form-control" name="course_name" id="courseName" placeholder="Enter course name" required>
                </div>
                <div class="col-xl-6 mb-3">
                   <label for="courseCode" class="form-label">Course Code <span class="text-danger">*</span></label>
-                  <input type="text" class="form-control" id="courseCode" placeholder="e.g. INV-1000">
+                  <input type="text" class="form-control" name="course_code" id="courseCode" placeholder="e.g. INV-1000" required>
                </div>
                <div class="col-xl-6 mb-3">
                   <label for="creditHours" class="form-label">Credit Hours <span class="text-danger">*</span></label>
-                  <input type="text" class="form-control" id="creditHours" placeholder="e.g. 2">
+                  <input type="number" class="form-control" name="credit_hours" id="creditHours" placeholder="e.g. 2" required>
                </div>
                <div class="col-xl-6 mb-3">
                   <label for="mch" class="form-label">Minimum Contact Hours (MCH) <span class="text-danger">*</span></label>
-                  <input type="number" class="form-control" id="mch" placeholder="e.g. 30">
+                  <input type="number" class="form-control" name="minimum_contact_hours" id="mch" placeholder="e.g. 30" required>
                </div>
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Program <span class="text-danger">*</span></label>
-                  <select class="default-select form-control" id="program">
+                  <select class="default-select form-control" name="program_id" id="program" required>
                      <option value="">Please select</option>
-                     <option>Bachelor</option>
-                     <option>MS</option>
-                     <option>DAE</option>
-                     <option>Skill / Technical Course</option>
-                     <option>PhD</option>
+                     @foreach($programs as $program)
+                     <option value="{{ $program->id }}">{{ $program->program_title }}</option>
+                     @endforeach
                   </select>
                </div>
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Department <span class="text-danger">*</span></label>
-                  <select class="default-select form-control" id="department">
+                  <select class="default-select form-control" name="department_id" id="department" required>
                      <option value="">Please select</option>
-                     <option>CS</option>
-                     <option>SE</option>
-                     <option>Urdu</option>
-                     <option>English</option>
-                     <option>Math</option>
-                     <option>BBA</option>
+                     @foreach($departments as $department)
+                     <option value="{{ $department->id }}">{{ $department->department_name }}</option>
+                     @endforeach
                   </select>
                </div>
 
 
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Semester <span class="text-danger">*</span></label>
-                  <select class="default-select form-control" id="semester">
+                  <select class="default-select form-control" name="semester_id" id="semester" required>
                      <option value="">Please select</option>
-                     <option>1st</option>
-                     <option>2nd</option>
-                     <option>3rd</option>
-                     <option>4th</option>
-                     <option>5th</option>
-                     <option>6th</option>
+                     @foreach($semesters as $semester)
+                     <option value="{{ $semester->id }}">{{ $semester->semester_name }}</option>
+                     @endforeach
                   </select>
                </div>
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Batch <span class="text-danger">*</span></label>
-                  <select class="default-select form-control" id="program">
+                  <select class="default-select form-control" name="batch_id" id="batch" required>
                      <option value="">Please select </option>
-                     <option>2021–2025</option>
-                     <option>2024–2026</option>
-                     <option>2023–2027</option>
-                     <option>2021–2025</option>
-                     <option>2024–2026</option>
+                     @foreach($batches as $batch)
+                     <option value="{{ $batch->id }}">{{ $batch->batch_name }} ({{ $batch->session_year }})</option>
+                     @endforeach
                   </select>
                </div>
                <div class="col-xl-12 mb-3">
                   <label class="form-label">Instructors <span class="text-danger">*</span></label>
-                  <select multiple class="default-select form-control" id="instructors">
-                     <option>Instructor 1</option>
-                     <option>Instructor 2</option>
-                     <option>Instructor 3</option>
-                     <option>Instructor 4</option>
+                  <select class="default-select form-control" name="instructor_dropdown_id" id="instructors" required>
+                     @foreach($instructors as $instructor)
+                     <option value="{{ $instructor->id }}">{{ $instructor->name }}</option>
+                     @endforeach
                   </select>
                   <small class="text-muted">Hold Ctrl (Windows) or Cmd (Mac) to select multiple</small>
                </div>
                <div class="col-xl-12 mb-3">
                   <label class="form-label">Course Description</label>
-                  <textarea rows="3" class="form-control" id="courseDescription" placeholder="Enter course details"></textarea>
+                  <textarea rows="3" class="form-control" name="course_description" id="courseDescription" placeholder="Enter course details"></textarea>
                </div>
                <div class="col-12">
                   <div class="d-flex align-items-center mb-2">
-                     <input type="checkbox" id="optionalCourse" class="form-check-input me-2">
+                     <input type="checkbox" name="is_optional" value="1" id="optionalCourse" class="form-check-input me-2">
                      <label for="optionalCourse" class="mb-0">Optional Course</label>
                   </div>
                </div>
@@ -678,21 +355,21 @@
                   <div class="row">
                      <div class="col-md-6">
                         <div class="form-check">
-                           <input class="form-check-input" type="checkbox" name="courseOption" id="fscPreMedical">
+                           <input class="form-check-input" type="checkbox" name="course_options[]" value="FSC - Pre Medical" id="fscPreMedical">
                            <label class="form-check-label" for="fscPreMedical">FSC - Pre Medical</label>
                         </div>
                         <div class="form-check">
-                           <input class="form-check-input" type="checkbox" name="courseOption" id="fscPreEngineering">
+                           <input class="form-check-input" type="checkbox" name="course_options[]" value="FSC - Pre Engineering" id="fscPreEngineering">
                            <label class="form-check-label" for="fscPreEngineering">FSC - Pre Engineering</label>
                         </div>
                      </div>
                      <div class="col-md-6">
                         <div class="form-check">
-                           <input class="form-check-input" type="checkbox" name="courseOption" id="ics">
+                           <input class="form-check-input" type="checkbox" name="course_options[]" value="ICS" id="ics">
                            <label class="form-check-label" for="ics">ICS</label>
                         </div>
                         <div class="form-check">
-                           <input class="form-check-input" type="checkbox" name="courseOption" id="icom">
+                           <input class="form-check-input" type="checkbox" name="course_options[]" value="I-Com" id="icom">
                            <label class="form-check-label" for="icom">I-Com</label>
                         </div>
                      </div>
@@ -700,13 +377,24 @@
                </div>
             </div>
             <div class="text-end">
-               <button class="btn btn-success me-1">Cancel</button>
-               <button class="btn btn-primary ms-1">Add Course</button>
+               <button type="button" class="btn btn-success me-1" data-bs-dismiss="offcanvas">Cancel</button>
+               <button type="submit" class="btn btn-primary ms-1">Add Course</button>
             </div>
          </form>
       </div>
    </div>
 </div>
+
+<script>
+document.getElementById('optionalCourse').addEventListener('change', function() {
+    const courseRadios = document.getElementById('courseRadios');
+    if (this.checked) {
+        courseRadios.style.display = 'block';
+    } else {
+        courseRadios.style.display = 'none';
+    }
+});
+</script>
 <div class="offcanvas offcanvas-end " tabindex="-1" id="editCourse-offcanvas">
    <div class="offcanvas-header">
       <h5 class="offcanvas-title" id="editCourseLabel">Edit Course</h5>
@@ -714,83 +402,75 @@
    </div>
    <div class="offcanvas-body">
       <div class="container-fluid">
-         <form id="editCourseForm">
-            <input type="hidden" id="courseId">
+         <form id="editCourseForm" method="POST" action="{{ route('courses.store') }}">
+            @csrf
+            <input type="hidden" id="courseId" name="course_id">
             <div class="row">
                <div class="col-xl-6 mb-3">
                   <label for="editCourseName" class="form-label">Course Name <span class="text-danger">*</span></label>
-                  <input type="text" class="form-control" id="editCourseName">
+                  <input type="text" class="form-control" id="editCourseName" name="course_name">
                </div>
                <div class="col-xl-6 mb-3">
                   <label for="editCourseCode" class="form-label">Course Code <span class="text-danger">*</span></label>
-                  <input type="text" class="form-control" id="editCourseCode">
+                  <input type="text" class="form-control" id="editCourseCode" name="course_code">
                </div>
                <div class="col-xl-6 mb-3">
                   <label for="editCreditHours" class="form-label">Credit Hours <span class="text-danger">*</span></label>
-                  <input type="text" class="form-control" id="editCreditHours">
+                  <input type="number" class="form-control" id="editCreditHours" name="credit_hours">
                </div>
                <div class="col-xl-6 mb-3">
                   <label for="editMCH" class="form-label">Minimum Contact Hours (MCH) <span class="text-danger">*</span></label>
-                  <input type="number" class="form-control" id="editMCH" placeholder="e.g. 45">
+                  <input type="number" class="form-control" id="editMCH" name="minimum_contact_hours">
                </div>
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Program <span class="text-danger">*</span></label>
-                  <select class="default-select form-control" id="program">
+                  <select class="form-control" id="editProgram" name="program_id">
                      <option value="">Please select</option>
-                     <option>Bachelor</option>
-                     <option>MS</option>
-                     <option>DAE</option>
-                     <option>Skill / Technical Course</option>
-                     <option>PhD</option>
+                     @foreach($programs as $program)
+                     <option value="{{ $program->id }}">{{ $program->program_title }}</option>
+                     @endforeach
                   </select>
                </div>
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Department <span class="text-danger">*</span></label>
-                  <select class="form-control" id="editDepartment">
+                  <select class="form-control" id="editDepartment" name="department_id">
                      <option value="">Please select</option>
-                     <option>CS</option>
-                     <option>SE</option>
-                     <option>Urdu</option>
-                     <option>English</option>
-                     <option>Math</option>
-                     <option>BBA</option>
+                     @foreach($departments as $department)
+                     <option value="{{ $department->id }}">{{ $department->department_name }}</option>
+                     @endforeach
                   </select>
                </div>
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Semester <span class="text-danger">*</span></label>
-                  <select class="form-control" id="editSemester">
+                  <select class="form-control" id="editSemester" name="semester_id">
                      <option value="">Please select</option>
-                     <option>1st</option>
-                     <option>2nd</option>
-                     <option>3rd</option>
-                     <option>4th</option>
-                     <option>5th</option>
-                     <option>6th</option>
+                     @foreach($semesters as $semester)
+                     <option value="{{ $semester->id }}">{{ $semester->semester_name }}</option>
+                     @endforeach
                   </select>
                </div>
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Batch <span class="text-danger">*</span></label>
-                  <select class="default-select form-control" id="program">
+                  <select class="form-control" id="editBatch" name="batch_id">
                      <option value="">Please select</option>
-                     <option>2021–2025</option>
-                     <option>2024–2026</option>
-                     <option>2023–2027</option>
-                     <option>2021–2025</option>
-                     <option>2024–2026</option>
+                     @foreach($batches as $batch)
+                     <option value="{{ $batch->id }}">{{ $batch->batch_name }} ({{ $batch->session_year }})</option>
+                     @endforeach
                   </select>
                </div>
 
                <div class="col-xl-12 mb-3">
                   <label class="form-label">Instructors</label>
-                  <select id="editInstructors" multiple>
-                     <option value="instructor1">Instructor 1</option>
-                     <option value="instructor2">Instructor 2</option>
-                     <option value="instructor3">Instructor 3</option>
+                  <select id="editInstructors" class="form-control" name="instructor_dropdown_id">
+                     <option value="">Please select</option>
+                     @foreach($instructors as $instructor)
+                     <option value="{{ $instructor->id }}">{{ $instructor->name }}</option>
+                     @endforeach
                   </select>
                </div>
                <div class="col-xl-12 mb-3">
                   <label class="form-label">Course Description</label>
-                  <textarea rows="3" class="form-control" id="editCourseDescription"></textarea>
+                  <textarea rows="3" class="form-control" id="editCourseDescription" name="course_description"></textarea>
                </div>
                <!-- Example Edit Course form -->
                <div class="col-12">
@@ -930,45 +610,228 @@
    Footer start
    ***********************************-->
 @endsection
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
 <script>
-   const courses = {
-      1: {
-          id: 1,
-          name: "CS101 - Introduction to Computer Science",
-          code: "CS101",
-          creditHours: "3",
-          department: "CS",
-          semester: "1st",
-          // start_date: "2025-09-01",
-          // end_date: "2026-01-15",
-          instructors: ["Instructor 1", "Instructor 3"],
-          // status: "Active",
-          description: "Basic introduction to computer science."
-      }
-   };
+$(document).ready(function() {
+    // Initialize select2
+    $('.select2').select2({
+        width: '100%'
+    });
+    
+    // Toggle filters
+    $('#toggleFilters').click(function() {
+        $('#filterCard').toggle();
+    });
 
-   function editCourse(id) {
-   	const course = courses[id];
-   	if (!course) return;
+    // Filter functionality
+    let searchTimeout;
+    $('#programFilter, #batchFilter, #departmentFilter, #semesterFilter, #courseFilter, #statusFilter').on('input change', function() {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(function() {
+            searchCourses();
+        }, 300);
+    });
 
-   	document.getElementById("courseId").value = course.id;
-   	document.getElementById("editCourseName").value = course.name;
-   	document.getElementById("editCourseCode").value = course.code;
-   	document.getElementById("editCreditHours").value = course.creditHours;
-   	document.getElementById("editDepartment").value = course.department;
-   	document.getElementById("editSemester").value = course.semester;
-   	document.getElementById("editStartDate").value = course.start_date;
-   	document.getElementById("editEndDate").value = course.end_date;
-   	// document.getElementById("editStatus").value = course.status;
-   	document.getElementById("editCourseDescription").value = course.description;
+    function searchCourses() {
+        const programFilter = $('#programFilter').val();
+        const batchFilter = $('#batchFilter').val();
+        const departmentFilter = $('#departmentFilter').val();
+        const semesterFilter = $('#semesterFilter').val();
+        const courseFilter = $('#courseFilter').val();
+        const statusFilter = $('#statusFilter').val();
+        
+        $.ajax({
+            url: '{{ route('course.index') }}',
+            method: 'GET',
+            data: {
+                program: programFilter,
+                batch: batchFilter,
+                department: departmentFilter,
+                semester: semesterFilter,
+                course: courseFilter,
+                status: statusFilter
+            },
+            success: function(response) {
+                updateTable(response.courses);
+            },
+            error: function(xhr, status, error) {
+                console.error('Search failed:', error);
+            }
+        });
+    }
 
+    function updateTable(courses) {
+        let tbody = $('#courseTableBody');
+        tbody.empty();
+        
+        if (courses.length === 0) {
+            tbody.append('<tr><td colspan="11" class="text-center">No courses found</td></tr>');
+            return;
+        }
+        
+        courses.forEach(function(course) {
+            tbody.append(`
+                <tr>
+                    <td>
+                        <div class="form-check custom-checkbox">
+                            <input type="checkbox" class="form-check-input" id="customCheckBox${course.id}">
+                            <label class="form-check-label" for="customCheckBox${course.id}"></label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="products">
+                            <div class="d-flex align-items-center justify-content-center me-3">
+                                <div class="avatar avatar-md rounded bg-light d-flex align-items-center justify-content-center me-3">
+                                    <img src="../assets/images/logo/figma.png" alt="">
+                                </div>
+                                <div>
+                                    <h6>${course.course_name}</h6>
+                                    <span class="text-primary">${course.course_code}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${course.credit_hours}</td>
+                    <td>${course.minimum_contact_hours}</td>
+                    <td>${course.department ? course.department.department_name : 'N/A'}</td>
+                    <td>${course.program ? course.program.program_title : 'N/A'}</td>
+                    <td>${course.batch ? course.batch.batch_name + ' (' + course.batch.session_year + ')' : 'N/A'}</td>
+                    <td>${course.semester ? course.semester.semester_name : 'N/A'}</td>
+                    <td>${course.instructor ? course.instructor.name : 'N/A'}</td>
+                    <td>
+                        <span class="badge badge-${course.status == 'Active' ? 'primary' : 'secondary'} light border-0">
+                            ${course.status} <i class="fa fa-check-circle me-1"></i>
+                        </span>
+                    </td>
+                    <td>
+                        <div class="dropdown">
+                            <div class="btn-link" data-bs-toggle="dropdown">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                </svg>
+                            </div>
+                            <div class="dropdown-menu dropdown-menu-right">
+                                <a class="dropdown-item" href="javascript:void(0);" onclick="editCourse(${course.id})">Edit</a>
+                                <form action="/courses/${course.id}" method="POST" style="display: inline;">
+                                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="_method" value="DELETE">
+                                    <button type="submit" class="dropdown-item" onclick="return confirm('Are you sure you want to delete ${course.course_name}?')">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            `);
+        });
+    }
+});
 
-   	// Multi-select instructors
-   	const instructorsSelect = document.getElementById("editInstructors");
-   	[...instructorsSelect.options].forEach(option => {
-   		option.selected = course.instructors.includes(option.text);
-   	});
+function editCourse(courseId) {
+       fetch(`/courses/${courseId}/edit`, {
+           method: 'GET',
+           headers: {
+               'Accept': 'application/json',
+               'X-Requested-With': 'XMLHttpRequest'
+           }
+       })
+       .then(response => response.json())
+       .then(data => {
+           const course = data.course;
+           
+           // Set basic fields
+           document.getElementById('courseId').value = courseId;
+           document.getElementById('editCourseName').value = course.course_name || '';
+           document.getElementById('editCourseCode').value = course.course_code || '';
+           document.getElementById('editCreditHours').value = course.credit_hours || '';
+           document.getElementById('editMCH').value = course.minimum_contact_hours || '';
+           document.getElementById('editCourseDescription').value = course.course_description || '';
+           
+           // Set dropdowns with a small delay
+           setTimeout(() => {
+               if (course.program_id) document.getElementById('editProgram').value = course.program_id;
+               if (course.department_id) document.getElementById('editDepartment').value = course.department_id;
+               if (course.semester_id) document.getElementById('editSemester').value = course.semester_id;
+               if (course.batch_id) document.getElementById('editBatch').value = course.batch_id;
+               if (course.instructor_dropdown_id) document.getElementById('editInstructors').value = course.instructor_dropdown_id;
+           }, 100);
+           
+           // Set optional course checkbox
+           document.getElementById('editOptionalCourse').checked = course.is_optional || false;
+           
+           // Show/hide course options based on is_optional
+           const courseRadios = document.getElementById('editCourseRadios');
+           if (course.is_optional) {
+               courseRadios.style.display = 'block';
+               // Set course options checkboxes if they exist
+               if (course.course_options) {
+                   course.course_options.forEach(option => {
+                       const checkbox = document.querySelector(`input[name="editCourseOption"][value="${option}"]`);
+                       if (checkbox) checkbox.checked = true;
+                   });
+               }
+           } else {
+               courseRadios.style.display = 'none';
+           }
+       })
+       .catch(error => {
+           console.error('Error fetching course data:', error);
+           alert('Error loading course data');
+       });
+
+       var offcanvas = new bootstrap.Offcanvas(document.getElementById('editCourse-offcanvas'));
+       offcanvas.show();
    }
+
+   // Handle edit form submission
+   $(document).ready(function() {
+       $('#editCourseForm').on('submit', function(e) {
+           e.preventDefault();
+           
+           const courseId = document.getElementById('courseId').value;
+           const formData = new FormData();
+           formData.append('_token', '{{ csrf_token() }}');
+           formData.append('course_id', courseId);
+           formData.append('course_name', document.getElementById('editCourseName').value);
+           formData.append('course_code', document.getElementById('editCourseCode').value);
+           formData.append('credit_hours', document.getElementById('editCreditHours').value);
+           formData.append('minimum_contact_hours', document.getElementById('editMCH').value);
+           formData.append('program_id', document.getElementById('editProgram').value);
+           formData.append('department_id', document.getElementById('editDepartment').value);
+           formData.append('semester_id', document.getElementById('editSemester').value);
+           formData.append('batch_id', document.getElementById('editBatch').value);
+           formData.append('instructor_dropdown_id', document.getElementById('editInstructors').value);
+           formData.append('course_description', document.getElementById('editCourseDescription').value);
+           
+           if (document.getElementById('editOptionalCourse').checked) {
+               formData.append('is_optional', '1');
+           }
+           
+           fetch('{{ route('courses.store') }}', {
+               method: 'POST',
+               headers: {
+                   'Accept': 'application/json',
+                   'X-Requested-With': 'XMLHttpRequest'
+               },
+               body: formData
+           })
+           .then(response => response.json())
+           .then(data => {
+               if (data.success) {
+                   alert(data.message);
+                   location.reload();
+               }
+           })
+           .catch(error => {
+               alert('Update failed');
+           });
+       });
+   });
 
 </script>
 
@@ -1044,4 +907,11 @@
 
   // Call for Edit Course
   toggleCourseContainer('editOptionalCourse', 'editCourseRadios');
+
+
+
+  // Show success message if session has success
+  @if(session('success'))
+      alert('{{ session('success') }}');
+  @endif
 </script>

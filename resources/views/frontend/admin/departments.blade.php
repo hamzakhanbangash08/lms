@@ -27,72 +27,26 @@
                      <!-- Program Filter -->
                      <div class="col-md-4">
                         <label class="form-label small mb-1"><i class="fas fa-graduation-cap me-1"></i> Program</label>
-                        <select class="form-select form-select-sm select2">
+                        <select id="programFilter" class="form-select form-select-sm">
                            <option value="">All Programs</option>
-                           <option>Bachelor Programs (4 years)</option>
-                           <option>DAE Programs (3 years)</option>
-                           <option>Master Programs (2 years)</option>
-                           <option>Short Technical/Skill Courses (6 months)</option>
+                           @foreach($programs as $program)
+                              <option value="{{ $program->program_title }}">{{ $program->program_title }}</option>
+                           @endforeach
                         </select>
                      </div>
                      <!-- Department Filter -->
                      <div class="col-md-4">
-                        <label class="form-label small mb-1"><i class="fas fa-building me-1"></i> Department</label>
-                        <select class="form-select form-select-sm select2">
-                           <option value="">Select Department/Subject</option>
-                           <!-- Bachelor Programs -->
-                           <optgroup label="Bachelor Programs (4 years)">
-                              <option value="Civil Engineering">Civil Engineering</option>
-                              <option value="Electrical Engineering">Electrical Engineering</option>
-                              <option value="Mechanical Engineering">Mechanical Engineering</option>
-                              <option value="Electronics">Electronics</option>
-                              <option value="Robotics & AI Engineering Technology">Robotics & AI Engineering Technology</option>
-                              <option value="B.Sc. in Computer Science">B.Sc. in Computer Science</option>
-                              <option value="Artificial Intelligence">Artificial Intelligence</option>
-                              <option value="English">English</option>
-                              <option value="Physics">Physics</option>
-                           </optgroup>
-                           <!-- Master Programs -->
-                           <optgroup label="Master Programs">
-                              <option value="MBA">MBA</option>
-                              <option value="M.Sc. Computer Science">M.Sc. Computer Science</option>
-                              <option value="M.Sc. Electrical Engineering">M.Sc. Electrical Engineering</option>
-                              <option value="M.A. English">M.A. English</option>
-                              <option value="M.Sc. Physics">M.Sc. Physics</option>
-                           </optgroup>
-                           <!-- DAE Programs -->
-                           <optgroup label="DAE Programs (3 years)">
-                              <option value="Civil">Civil</option>
-                              <option value="Electrical">Electrical</option>
-                              <option value="Mechanical">Mechanical</option>
-                              <option value="Electronics">Electronics</option>
-                              <option value="Petroleum">Petroleum</option>
-                              <option value="Computer IT">Computer IT</option>
-                              <option value="Refrigeration & AC">Refrigeration & AC</option>
-                              <option value="Auto Diesel Tech">Auto Diesel Tech</option>
-                           </optgroup>
-                           <!-- Short Technical Courses -->
-                           <optgroup label="Short Technical/Skill Courses (6 months)">
-                              <option value="Auto CAD">Auto CAD</option>
-                              <option value="Motor Cycle Mechanic">Motor Cycle Mechanic</option>
-                              <option value="Solar Technician">Solar Technician</option>
-                              <option value="Welding & Carpentry">Welding & Carpentry</option>
-                              <option value="Mobile Repair">Mobile Repair</option>
-                              <option value="Food Packaging">Food Packaging</option>
-                              <option value="Electrician">Electrician</option>
-                              <option value="Others">Others</option>
-                           </optgroup>
-                        </select>
+                        <label class="form-label small mb-1"><i class="fas fa-building me-1"></i> Department Name</label>
+                        <input type="text" id="departmentNameFilter" class="form-control form-control-sm" placeholder="Search by department name...">
                      </div>
                      <!-- Head of Department Filter -->
                      <div class="col-md-4">
                         <label class="form-label small mb-1"><i class="fas fa-user-tie me-1"></i> Head of Department</label>
-                        <select class="form-select form-select-sm select2">
+                        <select id="hodFilter" class="form-select form-select-sm">
                            <option value="">All HODs</option>
-                           <option>Dr. Sarah Khan</option>
-                           <option>Prof. Amir Ali</option>
-                           <option>Ms. Fatima Javed</option>
-                           <option>Dr. Noman Tariq</option>
+                           @foreach($headOfDepartments as $hod)
+                              <option value="{{ $hod->name }}">{{ $hod->name }}</option>
+                           @endforeach
                         </select>
                      </div>
                   </div>
@@ -122,31 +76,33 @@
                               <th>Action</th>
                            </tr>
                         </thead>
-                        <tbody>
-                           <!-- First Record -->
+                        <tbody id="departmentTableBody">
+                           @foreach($departments as $department)
                            <tr>
                               <td>
                                  <div class="form-check custom-checkbox">
-                                    <input type="checkbox" class="form-check-input" id="customCheckBox2" required="">
-                                    <label class="form-check-label" for="customCheckBox2"></label>
+                                    <input type="checkbox" class="form-check-input" id="customCheckBox{{ $department->id }}" required="">
+                                    <label class="form-check-label" for="customCheckBox{{ $department->id }}"></label>
                                  </div>
                               </td>
-                              <td>Computer Science</td>
-                              <td>BS</td>
+                              <td>{{ $department->department_name }}</td>
+                              <td>{{ $department->program->program_title ?? 'N/A' }}</td>
                               <td>
                                  <div class="d-flex align-items-center">
-                                    <img src="../assets/images/contacts/pic2.jpg" class="avatar rounded-circle" alt="">
+                                    @if($department->profile_picture)
+                                       <img src="{{ asset($department->profile_picture) }}" class="avatar rounded-circle" alt="">
+                                    @else
+                                       <img src="../assets/images/contacts/pic2.jpg" class="avatar rounded-circle" alt="">
+                                    @endif
                                     <div class="ms-2">
-                                       <a href="profile-detail.php" class="text-decoration-none">
-                                          <p class="mb-0">Dr. Muhammad Ahmed Khan</p>
+                                       <a href="#" class="text-decoration-none">
+                                          <p class="mb-0">{{ $department->headOfDepartment->name ?? 'N/A' }}</p>
                                        </a>
-                                       <small class="text-primary">ahmed.khan@bbsutsd.edu.pk</small>
+                                       <small class="text-primary">{{ $department->email }}</small>
                                     </div>
                                  </div>
                               </td>
-                              <!-- <td>Professor</td> -->
-                              <td>+92-300-1234567</td>
-                              <!-- <td>06 Feb 2023</td> -->
+                              <td>{{ $department->mobile }}</td>
                               <td>
                                  <div class="dropdown">
                                     <div class="btn-link" data-bs-toggle="dropdown">
@@ -167,65 +123,13 @@
                                        </svg>
                                     </div>
                                     <div class="dropdown-menu dropdown-menu-right">
-                                       <a class="dropdown-item" href="javascript:void(0);" type="button" data-bs-toggle="offcanvas"
-                                          data-bs-target="#editDepartment-offcanvas"
-                                          aria-controls="editDepartment-offcanvas">Edit</a>
-                                       <a class="dropdown-item" href="javascript:void(0);"> Delete</a>
+                                       <a class="dropdown-item" href="javascript:void(0);" onclick="editDepartment({{ $department->id }})">Edit</a>
+                                       <a class="dropdown-item text-danger" href="javascript:void(0);" onclick="deleteDepartment({{ $department->id }})">Delete</a>
                                     </div>
                                  </div>
                               </td>
                            </tr>
-                           <!-- New Record -->
-                           <tr>
-                              <td>
-                                 <div class="form-check custom-checkbox">
-                                    <input type="checkbox" class="form-check-input" id="customCheckBox3" required="">
-                                    <label class="form-check-label" for="customCheckBox3"></label>
-                                 </div>
-                              </td>
-                              <td>Motor Cycle Mechanic</td>
-                              <td>DAE</td>
-                              <td>
-                                 <div class="d-flex align-items-center">
-                                    <img src="../assets/images/contacts/pic3.jpg" class="avatar rounded-circle" alt="">
-                                    <div class="ms-2">
-                                       <a href="profile-detail.php" class="text-decoration-none">
-                                          <p class="mb-0">Mr. Imran Ali</p>
-                                       </a>
-                                       <small class="text-primary">imran.ali@bbsutsd.edu.pk</small>
-                                    </div>
-                                 </div>
-                              </td>
-                              <td>+92-333-9876543</td>
-                              <!-- <td>15 Mar 2024</td> -->
-                              <td>
-                                 <div class="dropdown">
-                                    <div class="btn-link" data-bs-toggle="dropdown">
-                                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                          xmlns="http://www.w3.org/2000/svg">
-                                          <path
-                                             d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z"
-                                             stroke="#737B8B" stroke-width="2" stroke-linecap="round"
-                                             stroke-linejoin="round"></path>
-                                          <path
-                                             d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z"
-                                             stroke="#737B8B" stroke-width="2" stroke-linecap="round"
-                                             stroke-linejoin="round"></path>
-                                          <path
-                                             d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z"
-                                             stroke="#737B8B" stroke-width="2" stroke-linecap="round"
-                                             stroke-linejoin="round"></path>
-                                       </svg>
-                                    </div>
-                                    <div class="dropdown-menu dropdown-menu-right">
-                                       <a class="dropdown-item" href="javascript:void(0);" type="button" data-bs-toggle="offcanvas"
-                                          data-bs-target="#editDepartment-offcanvas"
-                                          aria-controls="editDepartment-offcanvas">Edit</a>
-                                       <a class="dropdown-item" href="javascript:void(0);"> Delete</a>
-                                    </div>
-                                 </div>
-                              </td>
-                           </tr>
+                           @endforeach
                         </tbody>
                      </table>
                   </div>
@@ -242,43 +146,55 @@
    </div>
    <div class="offcanvas-body">
       <div class="container-fluid">
-         <form>
+         <form action="{{route('department.store')}}" method='POST' enctype="multipart/form-data">
+            @csrf
             <div class="row">
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Program <span class="text-danger">*</span></label>
-                  <select class="default-select form-control" multiple="multiple" id="program">
-                     <option value="">Please select</option>
-                     <option>BS</option>
-                     <option>MS</option>
-                     <option>DAE</option>
-                     <option>PhD</option>
+                 <select class="default-select form-control @error('program_id') is-invalid @enderror" multiple="multiple" id="program" name="program_id[]">
+                     @foreach($programs as $program)
+                        <option value="{{ $program->id }}">
+                              {{ $program->program_title }}
+                        </option>
+                     @endforeach
                   </select>
+                  @error('program_id')
+                     <div class="text-danger small mt-1">{{ $message }}</div>
+                  @enderror
                </div>
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Department Name <span class="text-danger">*</span></label>
-                  <input type="text" class="form-control" id="department" placeholder="Enter Department Name">
+                  <input type="text" class="form-control @error('department_name') is-invalid @enderror" id="department" name="department_name" placeholder="Enter Department Name" value="{{ old('department_name') }}">
+                  @error('department_name')
+                     <div class="text-danger small mt-1">{{ $message }}</div>
+                  @enderror
                </div>
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Head of Department<span class="text-danger">*</span></label>
-                  <select class="default-select form-control" id="staffName">
+                  <select class="default-select form-control @error('hod_id') is-invalid @enderror" name="hod_id"  id="staffName">
                      <option value="" disabled selected>Please select</option>
-                     <option value="muhammad_ahmed_khan">Muhammad Ahmed Khan</option>
-                     <option value="sara_khalid">Sara Khalid</option>
-                     <option value="ali_khan">Ali Khan</option>
-                     <option value="sana_rauf">Sana Rauf</option>
-                     <option value="fatima_ahmed">Fatima Ahmed</option>
-                     <option value="hamza_ali">Hamza Ali</option>
-                     <option value="ahmed_hassan">Ahmed Hassan</option>
+                     @foreach($headOfDepartments as $hod)
+                        <option value="{{ $hod->id }}" {{ old('hod_id') == $hod->id ? 'selected' : '' }}>{{ $hod->name }}</option>
+                     @endforeach
                   </select>
+                  @error('hod_id')
+                     <div class="text-danger small mt-1">{{ $message }}</div>
+                  @enderror
                </div>
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Profile Picture</label>
-                  <input type="file" class="form-control" id="profilePic" accept="image/*">
+                  <input type="file" class="form-control @error('profile_picture') is-invalid @enderror" name="profile_picture" id="profilePic" accept="image/*">
                   <small class="text-muted">Max size: 2MB | JPG, PNG</small>
+                  @error('profile_picture')
+                     <div class="text-danger small mt-1">{{ $message }}</div>
+                  @enderror
                </div>
                <div class="col-xl-6 mb-3">
                   <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
-                  <input type="email" class="form-control" id="email" placeholder="e.g. example@domain.com">
+                  <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" placeholder="e.g. example@domain.com" value="{{ old('email') }}">
+                  @error('email')
+                     <div class="text-danger small mt-1">{{ $message }}</div>
+                  @enderror
                </div>
                <!-- <div class="col-xl-6 mb-3">
                   <label for="position" class="form-label">Position <span class="text-danger">*</span></label>
@@ -286,21 +202,27 @@
                   </div> -->
                <div class="col-xl-6 mb-3">
                   <label for="mobile" class="form-label">Mobile <span class="text-danger">*</span></label>
-                  <input type="text" class="form-control" id="mobile" placeholder="+92-300-1234567">
+                  <input type="text" class="form-control @error('mobile') is-invalid @enderror" id="mobile" name="mobile" placeholder="+92-300-1234567" value="{{ old('mobile') }}">
+                  @error('mobile')
+                     <div class="text-danger small mt-1">{{ $message }}</div>
+                  @enderror
                </div>
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Status</label>
-                  <select class="default-select form-control" id="status">
+                  <select class="default-select form-control @error('status') is-invalid @enderror" name="status" id="status">
                      <option value="">Please select</option>
-                     <option>Active</option>
-                     <option>Pending</option>
-                     <option>Inactive</option>
+                     <option {{ old('status') == 'Active' ? 'selected' : '' }}>Active</option>
+                     <option {{ old('status') == 'Pending' ? 'selected' : '' }}>Pending</option>
+                     <option {{ old('status') == 'Inactive' ? 'selected' : '' }}>Inactive</option>
                   </select>
+                  @error('status')
+                     <div class="text-danger small mt-1">{{ $message }}</div>
+                  @enderror
                </div>
             </div>
             <div class="text-end">
                <button class="btn btn-success me-1">Cancel</button>
-               <button class="btn btn-primary ms-1">Add Department</button>
+               <button type="submit" class="btn btn-primary ms-1">Add Department</button>
             </div>
          </form>
       </div>
@@ -313,42 +235,38 @@
    </div>
    <div class="offcanvas-body">
       <div class="container-fluid">
-         <form id="editDepartmentForm">
-            <input type="hidden" id="departmentId">
+         <form id="editDepartmentForm" action="{{ route('department.store') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            <input type="hidden" id="departmentId" name="department_id">
             <div class="row">
                <!-- Current Picture Preview -->
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Program <span class="text-danger">*</span></label>
-                  <select class="default-select form-control" multiple="multiple" id="program">
+                  <select class="form-control" id="editProgram" name="program_id">
                      <option value="">Please select</option>
-                     <option>BS</option>
-                     <option>MS</option>
-                     <option>DAE</option>
-                     <option>PhD</option>
+                     @foreach($programs as $program)
+                        <option value="{{ $program->id }}">{{ $program->program_title }}</option>
+                     @endforeach
                   </select>
                </div>
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Department Name <span class="text-danger">*</span></label>
-                  <input type="text" class="form-control" id="department" placeholder="Enter Department Name">
+                  <input type="text" class="form-control" id="editDepartmentName" name="department_name" placeholder="Enter Department Name">
                </div>
                <!-- Head of Department -->
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Head of Department<span class="text-danger">*</span></label>
-                  <select class="default-select form-control" id="staffName">
-                     <option value="" disabled selected>Please select</option>
-                     <option value="muhammad_ahmed_khan">Muhammad Ahmed Khan</option>
-                     <option value="sara_khalid">Sara Khalid</option>
-                     <option value="ali_khan">Ali Khan</option>
-                     <option value="sana_rauf">Sana Rauf</option>
-                     <option value="fatima_ahmed">Fatima Ahmed</option>
-                     <option value="hamza_ali">Hamza Ali</option>
-                     <option value="ahmed_hassan">Ahmed Hassan</option>
+                  <select class="form-control" id="editStaffName" name="hod_id">
+                     <option value="">Please select</option>
+                     @foreach($headOfDepartments as $hod)
+                        <option value="{{ $hod->id }}">{{ $hod->name }}</option>
+                     @endforeach
                   </select>
                </div>
                <!-- Email -->
                <div class="col-xl-6 mb-3">
                   <label for="editEmail" class="form-label">Email <span class="text-danger">*</span></label>
-                  <input type="email" class="form-control" id="editEmail" value="ahmed.khan@bbsutsd.edu.pk">
+                  <input type="email" class="form-control" id="editEmail" name="email">
                </div>
                <!-- Position -->
                <!-- <div class="col-xl-6 mb-3">
@@ -358,16 +276,16 @@
                <!-- Mobile -->
                <div class="col-xl-6 mb-3">
                   <label for="editMobile" class="form-label">Mobile <span class="text-danger">*</span></label>
-                  <input type="text" class="form-control" id="editMobile" value="+92-300-1234567">
+                  <input type="text" class="form-control" id="editMobile" name="mobile">
                </div>
                <!-- Status -->
                <div class="col-xl-6 mb-3">
                   <label class="form-label">Status</label>
-                  <select class="default-select form-control" id="editStatus">
+                  <select class="form-control" id="editStatus" name="status">
                      <option value="">Please select</option>
-                     <option selected>Active</option>
-                     <option>Pending</option>
-                     <option>Inactive</option>
+                     <option value="Active">Active</option>
+                     <option value="Pending">Pending</option>
+                     <option value="Inactive">Inactive</option>
                   </select>
                </div>
                <div class="col-xl-6 mb-3">
@@ -376,19 +294,209 @@
                      <img id="currentPicPreview" src="../assets/images/contacts/pic2.jpg" alt="Current Picture"
                         style="max-width: 120px; border-radius: 8px; border: 1px solid #ddd;">
                   </div>
-                  <input type="file" class="form-control" id="editProfilePic" accept="image/*">
+                  <input type="file" class="form-control" id="editProfilePic" name="profile_picture" accept="image/*">
                   <small class="text-muted">Max size: 2MB | JPG, PNG</small>
                </div>
             </div>
             <div class="text-end">
-               <button class="btn btn-success ms-1">Cancel</button>
-               <button type="submit" form="editCourseForm" class="btn btn-primary me-1">Update Department</button>
+               <button type="button" class="btn btn-success ms-1" data-bs-dismiss="offcanvas">Cancel</button>
+               <button type="submit" class="btn btn-primary me-1">Update Department</button>
             </div>
          </form>
       </div>
    </div>
 </div>
 @endsection
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+$(document).ready(function() {
+    @if(session('success'))
+        Swal.fire({
+            title: 'Success!',
+            text: '{{ session('success') }}',
+            icon: 'success',
+            timer: 3000,
+            showConfirmButton: false
+        });
+    @endif
+    
+    // Toggle filters
+    $('#toggleFilters').click(function() {
+        $('#filterCard').toggle();
+    });
+
+    // Filter functionality
+    let searchTimeout;
+    $('#programFilter, #departmentNameFilter, #hodFilter').on('input change', function() {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(function() {
+            searchDepartments();
+        }, 300);
+    });
+
+    function searchDepartments() {
+        const programFilter = $('#programFilter').val();
+        const departmentNameFilter = $('#departmentNameFilter').val();
+        const hodFilter = $('#hodFilter').val();
+        
+        $.ajax({
+            url: '{{ route('departments.index') }}',
+            method: 'GET',
+            data: {
+                program: programFilter,
+                department_name: departmentNameFilter,
+                hod: hodFilter
+            },
+            success: function(response) {
+                updateTable(response.departments);
+            },
+            error: function(xhr, status, error) {
+                console.error('Search failed:', error);
+            }
+        });
+    }
+
+    function updateTable(departments) {
+        let tbody = $('#departmentTableBody');
+        tbody.empty();
+        
+        if (departments.length === 0) {
+            tbody.append('<tr><td colspan="6" class="text-center">No departments found</td></tr>');
+            return;
+        }
+        
+        departments.forEach(function(department) {
+            const profilePic = department.profile_picture ? 
+                `{{ asset('') }}${department.profile_picture}` : 
+                '../assets/images/contacts/pic2.jpg';
+            
+            tbody.append(`
+                <tr>
+                    <td>
+                        <div class="form-check custom-checkbox">
+                            <input type="checkbox" class="form-check-input" id="customCheckBox${department.id}">
+                            <label class="form-check-label" for="customCheckBox${department.id}"></label>
+                        </div>
+                    </td>
+                    <td>${department.department_name}</td>
+                    <td>${department.program ? department.program.program_title : 'N/A'}</td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <img src="${profilePic}" class="avatar rounded-circle" alt="">
+                            <div class="ms-2">
+                                <p class="mb-0">${department.head_of_department ? department.head_of_department.name : 'N/A'}</p>
+                                <small class="text-primary">${department.email}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${department.mobile}</td>
+                    <td>
+                        <div class="dropdown">
+                            <div class="btn-link" data-bs-toggle="dropdown">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z" stroke="#737B8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                </svg>
+                            </div>
+                            <div class="dropdown-menu dropdown-menu-right">
+                                <a class="dropdown-item" href="javascript:void(0);" onclick="editDepartment(${department.id})">Edit</a>
+                                <a class="dropdown-item text-danger" href="javascript:void(0);" onclick="deleteDepartment(${department.id})">Delete</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            `);
+        });
+    }
+});
+
+function editDepartment(departmentId) {
+    fetch('{{ route("department.edit", ":id") }}'.replace(':id', departmentId), {
+        method: 'GET',
+        headers: {
+            'Accept': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        const department = data.department;
+        console.log('Department data:', department); // Debug log
+        
+        // Populate form fields
+        document.getElementById('departmentId').value = department.id;
+        document.getElementById('editDepartmentName').value = department.department_name || '';
+        document.getElementById('editEmail').value = department.email || '';
+        document.getElementById('editMobile').value = department.mobile || '';
+        
+        // Set program dropdown
+        const programSelect = document.getElementById('editProgram');
+        programSelect.value = department.program_id || '';
+        
+        // Set head of department dropdown
+        const hodSelect = document.getElementById('editStaffName');
+        hodSelect.value = department.hod_id || '';
+        
+        // Set status dropdown
+        const statusSelect = document.getElementById('editStatus');
+        statusSelect.value = department.status || '';
+        
+        // Set profile picture preview if exists
+        if (department.profile_picture) {
+            document.getElementById('currentPicPreview').src = '{{ asset("") }}' + department.profile_picture;
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        Swal.fire('Error', 'Failed to load department data', 'error');
+    });
+
+    // Show the offcanvas
+    var offcanvas = new bootstrap.Offcanvas(document.getElementById('editDepartment-offcanvas'));
+    offcanvas.show();
+}
+
+function deleteDepartment(departmentId) {
+    Swal.fire({
+        title: 'Are you sure?',
+        text: "You won't be able to revert this!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajax({
+                url: '{{ route("department.destroy", ":id") }}'.replace(':id', departmentId),
+                type: 'DELETE',
+                data: {
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    Swal.fire(
+                        'Deleted!',
+                        response.message,
+                        'success'
+                    ).then(() => {
+                        location.reload();
+                    });
+                },
+                error: function(xhr) {
+                    Swal.fire(
+                        'Error!',
+                        'Something went wrong.',
+                        'error'
+                    );
+                }
+            });
+        }
+    });
+}
+</script>
 <script>
    // Live preview for new uploaded picture
    document.getElementById('editProfilePic').addEventListener('change', function(event) {
